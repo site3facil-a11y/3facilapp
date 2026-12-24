@@ -1,0 +1,13 @@
+{
+  "appId": "com.tresfacil.lojista",
+  "appName": "3Fácil Lojista",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https"
+  },
+  "plugins": {
+    "CapacitorHttp": {
+      "enabled": true
+    }
+  }
+}
