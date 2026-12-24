@@ -15,7 +15,7 @@ import {
 import { useEffect, useMemo, useState } from 'react';
 import type { CatalogItem, StoreInfo, StoreType } from '../../types/api';
 import { useBackHandler } from '../../utils/androidBackStack';
-import { buildItemShareText, resolveMediaUrl } from '../../utils/formatters';
+import { resolveMediaUrl } from '../../utils/formatters';
 import {
   blobToBase64,
   buildItemShareDetails,
@@ -71,19 +71,8 @@ export function ItemShareModal({
     setTemplate(defaultTemplate);
     setCopied(false);
     setStatusMessage(null);
-    setShareText(
-      buildItemShareText({
-        title: item.title,
-        priceText,
-        storeName: store?.name,
-        storeType,
-        itemUrl,
-        description: item.description,
-        conditionText: details.conditionText,
-        highlights: details.differentials,
-      })
-    );
-  }, [open, item, store, storeType, priceText, itemUrl, details, photoUrls.length]);
+    setShareText(`_Detalhes_\n${itemUrl.trim()}`);
+  }, [open, storeType, itemUrl, photoUrls.length]);
 
   useEffect(() => {
     if (!open) return;
@@ -345,7 +334,7 @@ export function ItemShareModal({
             </div>
             <textarea
               id="share-caption-input"
-              rows={5}
+              rows={3}
               value={shareText}
               onChange={(e) => setShareText(e.target.value)}
               className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 px-3 py-2 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none"
