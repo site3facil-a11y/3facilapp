@@ -3,6 +3,7 @@ import { Capacitor } from '@capacitor/core';
 import { Loader2, Monitor, Smartphone } from 'lucide-react';
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { AppShell, type AppTab } from './components/layout/AppShell';
+import { AppUpdateNotice } from './components/ui/AppUpdateNotice';
 import { BrandMark } from './components/ui/BrandMark';
 import { OfflineIndicator } from './components/ui/PWAInstallButton';
 import { AuthProvider, useAuth } from './context/AuthContext';
@@ -176,6 +177,7 @@ function AppViewportFrame() {
       >
         <MerchantAppContent />
         <OfflineIndicator />
+        <AppUpdateNotice />
       </div>
     </div>
   );

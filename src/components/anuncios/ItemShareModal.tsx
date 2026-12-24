@@ -71,7 +71,7 @@ export function ItemShareModal({
     setTemplate(defaultTemplate);
     setCopied(false);
     setStatusMessage(null);
-    setShareText(`_Detalhes_\n${itemUrl.trim()}`);
+    setShareText(itemUrl.trim());
   }, [open, storeType, itemUrl, photoUrls.length]);
 
   useEffect(() => {
