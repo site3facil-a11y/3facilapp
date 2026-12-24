@@ -185,6 +185,7 @@ function buildFriendlyError(status: number, body: unknown, url?: string): ApiErr
 
 interface FetchOptions extends RequestInit {
   skipAuth?: boolean;
+  ignoreAuthError?: boolean;
   isMultipart?: boolean;
   bypassCache?: boolean;
 }
@@ -322,7 +323,7 @@ async function apiFetch<T>(path: string, options: FetchOptions = {}): Promise<T>
 
     if (!response.ok) {
       const apiErr = buildFriendlyError(response.status, parsedBody, targetUrl);
-      if (response.status === 401 && !options.skipAuth) {
+      if (response.status === 401 && !options.skipAuth && !options.ignoreAuthError) {
         clearStoredSession();
         if (unauthorizedHandler) {
           unauthorizedHandler('Sua sessão expirou. Faça login novamente para continuar.');
@@ -787,5 +788,21 @@ export const leadsApi = {
       };
     }
     return res as LeadMessage;
+  },
+};
+
+export const PUSH_TOKEN_ENDPOINT = '/api/app/lojista/push-token';
+
+export const notificationsApi = {
+  async registerDeviceToken(payload: {
+    token: string;
+    platform: 'android';
+    appVersion?: string;
+  }): Promise<void> {
+    await apiFetch<unknown>(PUSH_TOKEN_ENDPOINT, {
+      method: 'POST',
+      ignoreAuthError: true,
+      body: JSON.stringify(payload),
+    });
   },
 };
