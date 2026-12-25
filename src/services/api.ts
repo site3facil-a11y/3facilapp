@@ -792,6 +792,31 @@ export const leadsApi = {
 };
 
 export const PUSH_TOKEN_ENDPOINT = '/api/app/lojista/push-token';
+const PUSH_TOKEN_STORAGE_KEY = '3facil_push_device_token';
+
+export function getStoredPushToken(): string | null {
+  try {
+    return localStorage.getItem(PUSH_TOKEN_STORAGE_KEY);
+  } catch {
+    return null;
+  }
+}
+
+export function setStoredPushToken(token: string): void {
+  try {
+    localStorage.setItem(PUSH_TOKEN_STORAGE_KEY, token);
+  } catch {
+    // ignore storage errors
+  }
+}
+
+export function clearStoredPushToken(): void {
+  try {
+    localStorage.removeItem(PUSH_TOKEN_STORAGE_KEY);
+  } catch {
+    // ignore storage errors
+  }
+}
 
 export const notificationsApi = {
   async registerDeviceToken(payload: {
@@ -803,6 +828,14 @@ export const notificationsApi = {
       method: 'POST',
       ignoreAuthError: true,
       body: JSON.stringify(payload),
+    });
+  },
+
+  async unregisterDeviceToken(token: string): Promise<void> {
+    await apiFetch<unknown>(PUSH_TOKEN_ENDPOINT, {
+      method: 'DELETE',
+      ignoreAuthError: true,
+      body: JSON.stringify({ token }),
     });
   },
 };

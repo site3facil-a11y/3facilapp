@@ -3,10 +3,13 @@ import {
   ApiError,
   authApi,
   clearApiCache,
+  clearStoredPushToken,
   clearStoredSession,
   dashboardApi,
+  getStoredPushToken,
   getStoredToken,
   getStoredUser,
+  notificationsApi,
   registerUnauthorizedHandler,
   setStoredSession,
   storesApi,
@@ -87,6 +90,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const logout = useCallback((notice?: string) => {
+    const pushToken = getStoredPushToken();
+    if (pushToken) {
+      void notificationsApi.unregisterDeviceToken(pushToken).catch(() => undefined);
+      clearStoredPushToken();
+    }
     authApi.logout();
     clearStoredSession();
     lastDashboardSyncRef.current = 0;

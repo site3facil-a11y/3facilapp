@@ -9,7 +9,7 @@ import {
 import { Bell, X } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useAuth } from '../../context/AuthContext';
-import { notificationsApi } from '../../services/api';
+import { notificationsApi, setStoredPushToken } from '../../services/api';
 import { useBackHandler } from '../../utils/androidBackStack';
 
 const PROMPT_HANDLED_STORAGE_KEY = '3facil_push_prompt_handled';
@@ -129,6 +129,7 @@ export function PushNotificationsManager({ onOpenProposals }: PushNotificationsM
         platform: 'android',
         appVersion,
       });
+      setStoredPushToken(cleanToken);
       lastSentKeyRef.current = dedupeKey;
     } catch {
       // Fail silently if the backend route is unavailable or offline;
