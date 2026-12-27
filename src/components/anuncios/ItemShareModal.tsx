@@ -205,7 +205,7 @@ export function ItemShareModal({
       aria-modal="true"
       aria-label="Post para WhatsApp"
     >
-      <div className="w-full max-w-lg max-h-[92vh] flex flex-col rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-2xl overflow-hidden">
+      <div className="w-full max-w-lg max-h-[92vh] flex flex-col rounded-2xl border border-slate-200/80 dark:border-slate-800 brand-card shadow-2xl overflow-hidden">
         <div className="flex items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 px-4 py-3">
           <div>
             <h3 className="font-display text-base font-semibold text-slate-900 dark:text-white">
@@ -238,7 +238,7 @@ export function ItemShareModal({
                 onClick={() => setTemplate(id)}
                 className={`min-h-[36px] inline-flex items-center justify-center gap-1.5 rounded-lg px-2 text-xs font-semibold transition-colors whitespace-nowrap ${
                   template === id
-                    ? 'bg-white dark:bg-slate-900 text-blue-700 dark:text-blue-400 shadow-xs'
+                    ? 'brand-card-strong brand-text shadow-xs'
                     : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
                 }`}
               >
@@ -252,7 +252,7 @@ export function ItemShareModal({
           <div className="mx-auto h-[310px] sm:h-[340px] max-w-full aspect-[9/16] overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-900 flex items-center justify-center shadow-md">
             {isGenerating ? (
               <div className="flex flex-col items-center gap-2 text-slate-300 px-3 text-center">
-                <Loader2 className="h-6 w-6 animate-spin text-blue-400" />
+                <Loader2 className="h-6 w-6 animate-spin brand-text" />
                 <span className="text-xs">Gerando arte 9:16...</span>
               </div>
             ) : card ? (
@@ -293,7 +293,7 @@ export function ItemShareModal({
                     onClick={() => setSelectedImageIdx(idx)}
                     className={`h-12 w-12 rounded-lg overflow-hidden border-2 shrink-0 transition-opacity ${
                       idx === selectedImageIdx
-                        ? 'border-blue-600 dark:border-blue-400 opacity-100'
+                        ? 'brand-border opacity-100'
                         : 'border-transparent opacity-65 hover:opacity-100'
                     }`}
                   >
@@ -326,7 +326,7 @@ export function ItemShareModal({
               <button
                 type="button"
                 onClick={handleCopyText}
-                className="inline-flex items-center gap-1 text-xs font-medium text-blue-600 dark:text-blue-400 hover:underline whitespace-nowrap"
+                className="inline-flex items-center gap-1 text-xs font-semibold brand-text hover:underline whitespace-nowrap"
               >
                 {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
                 <span>{copied ? 'Copiado' : 'Copiar legenda'}</span>
@@ -337,7 +337,7 @@ export function ItemShareModal({
               rows={3}
               value={shareText}
               onChange={(e) => setShareText(e.target.value)}
-              className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 px-3 py-2 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none"
+              className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 px-3 py-2 text-sm text-slate-900 dark:text-slate-100 brand-focus resize-none"
             />
           </div>
 

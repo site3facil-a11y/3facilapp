@@ -20,6 +20,14 @@ export interface StoreBrandTheme {
   stageBgStrongDark: string;
   badgeBgLight: string;
   badgeBgDark: string;
+  borderLight: string;
+  borderDark: string;
+  selectedBgLight: string;
+  selectedBgDark: string;
+  unreadBgLight: string;
+  unreadBgDark: string;
+  onPrimaryMuted: string;
+  ringColor: string;
   source: 'custom' | 'segment';
   cssVars: Record<string, string>;
 }
@@ -171,9 +179,20 @@ export function getStoreBrandTheme(store?: Pick<StoreInfo, 'type' | 'themeColor'
   const stageBgStrongDark = rgbToHex(mixRgb(DARK_CARD_BASE, baseRgb, 0.14));
   const badgeBgDark = rgbToHex(mixRgb(DARK_CARD_BASE, baseRgb, 0.24));
 
+  const borderLight = rgbToHex(mixRgb(WHITE, baseRgb, 0.28));
+  const borderDark = rgbToHex(mixRgb(DARK_CARD_BASE, baseRgb, 0.36));
+  const selectedBgLight = rgbToHex(mixRgb(WHITE, baseRgb, 0.12));
+  const selectedBgDark = rgbToHex(mixRgb(DARK_CARD_BASE, baseRgb, 0.22));
+  const unreadBgLight = rgbToHex(mixRgb(WHITE, baseRgb, 0.07));
+  const unreadBgDark = rgbToHex(mixRgb(DARK_CARD_BASE, baseRgb, 0.16));
+
   // Se a cor for muito clara ou muito escura, ajusta automaticamente para manter contraste legível
   const textLight = ensureContrastOnLight(baseRgb, badgeBgLight, 4.5);
   const textDark = ensureContrastOnDark(baseRgb, badgeBgDark, 5.0);
+
+  const onPrimaryMuted =
+    onPrimary === '#ffffff' ? 'rgba(255, 255, 255, 0.85)' : 'rgba(15, 23, 42, 0.78)';
+  const ringColor = `rgba(${baseRgb.r}, ${baseRgb.g}, ${baseRgb.b}, 0.22)`;
 
   // Segunda cor suave para o degradê discreto da faixa de topo
   const stripEnd = rgbToHex(
@@ -196,10 +215,19 @@ export function getStoreBrandTheme(store?: Pick<StoreInfo, 'type' | 'themeColor'
     stageBgStrongDark,
     badgeBgLight,
     badgeBgDark,
+    borderLight,
+    borderDark,
+    selectedBgLight,
+    selectedBgDark,
+    unreadBgLight,
+    unreadBgDark,
+    onPrimaryMuted,
+    ringColor,
     source,
     cssVars: {
       '--brand-primary': primary,
       '--brand-on-primary': onPrimary,
+      '--brand-on-primary-muted': onPrimaryMuted,
       '--brand-strip-end': stripEnd,
       '--brand-text-light': textLight,
       '--brand-text-dark': textDark,
@@ -211,6 +239,13 @@ export function getStoreBrandTheme(store?: Pick<StoreInfo, 'type' | 'themeColor'
       '--brand-stage-bg-dark': stageBgStrongDark,
       '--brand-badge-bg-light': badgeBgLight,
       '--brand-badge-bg-dark': badgeBgDark,
+      '--brand-border-light': borderLight,
+      '--brand-border-dark': borderDark,
+      '--brand-selected-bg-light': selectedBgLight,
+      '--brand-selected-bg-dark': selectedBgDark,
+      '--brand-unread-bg-light': unreadBgLight,
+      '--brand-unread-bg-dark': unreadBgDark,
+      '--brand-ring': ringColor,
     },
   };
 }

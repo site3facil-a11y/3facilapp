@@ -182,7 +182,7 @@ export function AnunciosPage() {
             setEditingItemId(null);
             setDrawerOpen(true);
           }}
-          className="min-h-[44px] inline-flex items-center gap-2 rounded-xl bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700 transition-colors shadow-sm shadow-blue-600/20 whitespace-nowrap shrink-0"
+          className="min-h-[44px] inline-flex items-center gap-2 rounded-xl brand-btn px-4 py-2 text-sm font-semibold transition-all shadow-sm whitespace-nowrap shrink-0"
         >
           <PackagePlus className="h-4 w-4" />
           <span>{storeCfg.newItemLabel}</span>
@@ -190,7 +190,7 @@ export function AnunciosPage() {
       </div>
 
       {/* Filters Toolbar */}
-      <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 space-y-3">
+      <div className="rounded-2xl border border-slate-200/80 dark:border-slate-800 brand-card p-4 space-y-3">
         <div className="flex flex-col sm:flex-row gap-3">
           <div className="relative flex-1">
             <Search
@@ -202,7 +202,7 @@ export function AnunciosPage() {
               value={searchInput}
               onChange={(e) => setSearchInput(e.target.value)}
               placeholder="Buscar por título, marca, modelo ou bairro..."
-              className="w-full min-h-[42px] rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 pl-10 pr-3.5 py-2 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:border-blue-600 dark:focus:border-blue-500 focus:bg-white dark:focus:bg-slate-800 focus:outline-none"
+              className="w-full min-h-[42px] rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 pl-10 pr-3.5 py-2 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 brand-focus focus:bg-white dark:focus:bg-slate-800"
             />
           </div>
 
@@ -212,13 +212,13 @@ export function AnunciosPage() {
               setPage(1);
               setFeaturedOnly((prev) => !prev);
             }}
-            className={`min-h-[42px] inline-flex items-center justify-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
+            className={`min-h-[42px] inline-flex items-center justify-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-semibold transition-all whitespace-nowrap shrink-0 ${
               featuredOnly
-                ? 'border-blue-600 dark:border-blue-500 bg-blue-50 dark:bg-blue-950/50 text-blue-700 dark:text-blue-300'
-                : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700'
+                ? 'brand-chip-active'
+                : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 font-medium'
             }`}
           >
-            <Star className={`h-4 w-4 ${featuredOnly ? 'fill-blue-600 text-blue-600 dark:fill-blue-400 dark:text-blue-400' : ''}`} />
+            <Star className={`h-4 w-4 ${featuredOnly ? 'fill-current' : ''}`} />
             <span>Apenas destaques</span>
           </button>
         </div>
@@ -242,10 +242,10 @@ export function AnunciosPage() {
                   setPage(1);
                   setStatusFilter(tab.value);
                 }}
-                className={`min-h-[36px] rounded-lg px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
+                className={`min-h-[36px] rounded-lg px-3 py-1.5 text-xs transition-all whitespace-nowrap shrink-0 ${
                   active
-                    ? 'bg-blue-600 text-white'
-                    : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 hover:text-slate-900 dark:hover:text-white'
+                    ? 'brand-btn font-semibold'
+                    : 'bg-slate-100 dark:bg-slate-800 font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 hover:text-slate-900 dark:hover:text-white'
                 }`}
               >
                 {tab.label}
@@ -258,7 +258,7 @@ export function AnunciosPage() {
       {error !== null && <ErrorBanner error={error} onRetry={fetchItems} />}
 
       {/* List */}
-      <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden">
+      <div className="rounded-2xl border border-slate-200/80 dark:border-slate-800 brand-card overflow-hidden">
         {isLoading ? (
           <div className="divide-y divide-slate-100 dark:divide-slate-800">
             {[0, 1, 2, 3].map((idx) => (
@@ -288,7 +288,7 @@ export function AnunciosPage() {
                   setEditingItemId(null);
                   setDrawerOpen(true);
                 }}
-                className="mt-4 min-h-[44px] inline-flex items-center gap-2 rounded-xl bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700"
+                className="mt-4 min-h-[44px] inline-flex items-center gap-2 rounded-xl brand-btn px-4 py-2 text-sm font-semibold transition-all"
               >
                 <PackagePlus className="h-4 w-4" />
                 <span>{storeCfg.newItemLabel}</span>
@@ -336,7 +336,7 @@ export function AnunciosPage() {
                             <span className="mx-1.5 text-slate-300 dark:text-slate-700" aria-hidden="true">
                               ·
                             </span>
-                            <span className="text-blue-600 dark:text-blue-400 font-medium">Destaque</span>
+                            <span className="brand-text font-semibold">Destaque</span>
                           </>
                         )}
                         {specs.map((spec, idx) => (
@@ -377,8 +377,8 @@ export function AnunciosPage() {
                         aria-label={item.featured ? `Remover destaque de ${item.title}` : `Destacar ${item.title}`}
                         className={`min-h-[38px] min-w-[38px] flex items-center justify-center rounded-xl border transition-colors disabled:opacity-50 ${
                           item.featured
-                            ? 'border-blue-300 dark:border-blue-700 bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400'
-                            : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-400 dark:text-slate-500 hover:text-blue-600 dark:hover:text-blue-400'
+                            ? 'brand-chip-active'
+                            : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-400 dark:text-slate-500 brand-hover-border'
                         }`}
                       >
                         <Star className={`h-4 w-4 ${item.featured ? 'fill-current' : ''}`} />

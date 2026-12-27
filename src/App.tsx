@@ -27,7 +27,7 @@ const LojaPage = lazy(() => import('./pages/LojaPage').then((m) => ({ default: m
 function PageLoader() {
   return (
     <div className="py-16 flex flex-col items-center justify-center gap-2 text-slate-500 dark:text-slate-400">
-      <Loader2 className="h-5 w-5 animate-spin text-blue-600 dark:text-blue-400" />
+      <Loader2 className="h-5 w-5 animate-spin brand-text" />
       <span className="text-xs">Carregando...</span>
     </div>
   );
@@ -71,7 +71,7 @@ function MerchantAppContent() {
       <div className="min-h-full bg-slate-50 dark:bg-slate-950 flex flex-col items-center justify-center gap-3 px-4 py-16">
         <BrandMark size="lg" />
         <div className="flex items-center gap-2 text-sm text-slate-600 dark:text-slate-300">
-          <Loader2 className="h-4 w-4 animate-spin text-blue-600 dark:text-blue-400" />
+          <Loader2 className="h-4 w-4 animate-spin brand-text" />
           <span>Validando sessão da loja...</span>
         </div>
       </div>
@@ -174,7 +174,7 @@ function AppViewportFrame() {
           onClick={() => setMode('mobile')}
           className="hidden lg:inline-flex fixed top-3 right-4 z-50 items-center gap-1.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-3 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 shadow-xs hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
         >
-          <Smartphone className="h-3.5 w-3.5 text-blue-600 dark:text-blue-400" />
+          <Smartphone className="h-3.5 w-3.5 brand-text" />
           <span>Modo celular</span>
         </button>
       )}

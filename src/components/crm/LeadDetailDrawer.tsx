@@ -244,7 +244,7 @@ export function LeadDetailDrawer({
       aria-modal="true"
       aria-labelledby="lead-drawer-title"
     >
-      <div className="w-full max-w-xl bg-white dark:bg-slate-900 h-full flex flex-col shadow-2xl border-l border-slate-200 dark:border-slate-800">
+      <div className="w-full max-w-xl brand-card h-full flex flex-col shadow-2xl border-l border-slate-200/80 dark:border-slate-800">
         <div className="flex items-center justify-between gap-4 border-b border-slate-200 dark:border-slate-800 px-5 py-4 pt-safe">
           <div className="min-w-0">
             <h2
@@ -295,13 +295,13 @@ export function LeadDetailDrawer({
 
           {isLoading ? (
             <div className="py-12 flex items-center justify-center gap-2 text-slate-500 dark:text-slate-400">
-              <Loader2 className="h-5 w-5 animate-spin text-blue-600 dark:text-blue-400" />
+              <Loader2 className="h-5 w-5 animate-spin brand-text" />
               <span className="text-sm">Carregando ficha do lead...</span>
             </div>
           ) : lead ? (
             <>
               {/* Contato e Item */}
-              <section className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 p-4 space-y-3">
+              <section className="rounded-2xl border border-slate-200/80 dark:border-slate-800 brand-card-strong p-4 space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
                     <p className="text-xs text-slate-500 dark:text-slate-400">Item de interesse</p>
@@ -386,7 +386,7 @@ export function LeadDetailDrawer({
                       </p>
                     )}
                     {lead.testDriveRequested && (
-                      <p className="font-medium text-blue-700 dark:text-blue-400">
+                      <p className="font-medium brand-text">
                         Solicitou Test Drive presencial
                       </p>
                     )}
@@ -420,7 +420,7 @@ export function LeadDetailDrawer({
                   <button
                     type="button"
                     onClick={() => onOpenMessages(lead.id)}
-                    className="min-h-[40px] inline-flex items-center gap-1.5 rounded-xl bg-blue-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-blue-700 transition-colors"
+                    className="min-h-[40px] inline-flex items-center gap-1.5 rounded-xl brand-btn px-3.5 py-2 text-xs font-semibold transition-all"
                   >
                     <MessageSquare className="h-3.5 w-3.5" />
                     <span>Abrir conversa</span>
@@ -526,7 +526,7 @@ export function LeadDetailDrawer({
                             required
                             value={schedDate}
                             onChange={(e) => setSchedDate(e.target.value)}
-                            className="w-full min-h-[38px] rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-1.5 text-xs text-slate-900 dark:text-white focus:border-blue-600 focus:outline-none"
+                            className="w-full min-h-[38px] rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-1.5 text-xs text-slate-900 dark:text-white brand-focus"
                           />
                         </div>
                         <div>
@@ -538,7 +538,7 @@ export function LeadDetailDrawer({
                             value={schedTime}
                             onChange={(e) => setSchedTime(e.target.value)}
                             placeholder="14:30"
-                            className="w-full min-h-[38px] rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-1.5 text-xs text-slate-900 dark:text-white focus:border-blue-600 focus:outline-none"
+                            className="w-full min-h-[38px] rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-1.5 text-xs text-slate-900 dark:text-white brand-focus"
                           />
                         </div>
                       </div>
@@ -551,7 +551,7 @@ export function LeadDetailDrawer({
                           <select
                             value={schedPeriod}
                             onChange={(e) => setSchedPeriod(e.target.value)}
-                            className="w-full min-h-[38px] rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-1.5 text-xs text-slate-900 dark:text-white focus:border-blue-600 focus:outline-none"
+                            className="w-full min-h-[38px] rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-1.5 text-xs text-slate-900 dark:text-white brand-focus"
                           >
                             {PREFERRED_PERIOD_OPTIONS.map((opt) => (
                               <option key={opt.value} value={opt.value}>
@@ -567,7 +567,7 @@ export function LeadDetailDrawer({
                           <select
                             value={schedLocation}
                             onChange={(e) => setSchedLocation(e.target.value)}
-                            className="w-full min-h-[38px] rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-1.5 text-xs text-slate-900 dark:text-white focus:border-blue-600 focus:outline-none"
+                            className="w-full min-h-[38px] rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-1.5 text-xs text-slate-900 dark:text-white brand-focus"
                           >
                             {SERVICE_LOCATION_OPTIONS.map((opt) => (
                               <option key={opt.value} value={opt.value}>
@@ -587,7 +587,7 @@ export function LeadDetailDrawer({
                           value={schedNote}
                           onChange={(e) => setSchedNote(e.target.value)}
                           placeholder="Ex.: Levar documento ou confirmar endereço"
-                          className="w-full min-h-[38px] rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-1.5 text-xs text-slate-900 dark:text-white focus:border-blue-600 focus:outline-none"
+                          className="w-full min-h-[38px] rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-1.5 text-xs text-slate-900 dark:text-white brand-focus"
                         />
                       </div>
 
@@ -597,7 +597,7 @@ export function LeadDetailDrawer({
                             type="checkbox"
                             checked={notifyEmail}
                             onChange={(e) => setNotifyEmail(e.target.checked)}
-                            className="h-4 w-4 rounded accent-blue-600"
+                            className="h-4 w-4 rounded brand-accent"
                           />
                           <span className="text-xs text-slate-700 dark:text-slate-300">
                             Notificar cliente por e-mail sobre a nova data
@@ -616,7 +616,7 @@ export function LeadDetailDrawer({
                         <button
                           type="submit"
                           disabled={isSavingSchedule}
-                          className="min-h-[36px] rounded-xl bg-blue-600 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-blue-700 disabled:opacity-60"
+                          className="min-h-[36px] rounded-xl brand-btn px-3.5 py-1.5 text-xs font-semibold transition-all disabled:opacity-60"
                         >
                           {isSavingSchedule ? 'Salvando...' : 'Salvar novo horário'}
                         </button>
@@ -639,7 +639,7 @@ export function LeadDetailDrawer({
                     id="lead-stage-select"
                     value={status}
                     onChange={(e) => setStatus(e.target.value as LeadStatus)}
-                    className="w-full min-h-[44px] rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/80 px-3.5 py-2 text-sm text-slate-900 dark:text-white focus:border-blue-600 dark:focus:border-blue-500 focus:outline-none"
+                    className="w-full min-h-[44px] rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/80 px-3.5 py-2 text-sm text-slate-900 dark:text-white brand-focus"
                   >
                     {stageOptions.map((opt) => (
                       <option key={opt.value} value={opt.value}>
@@ -662,7 +662,7 @@ export function LeadDetailDrawer({
                     value={notes}
                     onChange={(e) => setNotes(e.target.value)}
                     placeholder="Registre detalhes da negociação, próximos passos ou observações..."
-                    className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/80 px-3.5 py-2.5 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:border-blue-600 dark:focus:border-blue-500 focus:outline-none"
+                    className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/80 px-3.5 py-2.5 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 brand-focus"
                   />
                 </div>
 
@@ -693,7 +693,7 @@ export function LeadDetailDrawer({
                   <button
                     type="submit"
                     disabled={isSaving}
-                    className="min-h-[42px] rounded-xl bg-blue-600 px-4 py-2 text-xs font-semibold text-white hover:bg-blue-700 transition-colors disabled:opacity-60"
+                    className="min-h-[42px] rounded-xl brand-btn px-4 py-2 text-xs font-semibold transition-all disabled:opacity-60"
                   >
                     {isSaving ? 'Salvando...' : 'Salvar CRM'}
                   </button>
@@ -723,7 +723,7 @@ export function LeadDetailDrawer({
                         className={`rounded-xl border p-3 text-xs ${
                           msg.channel === 'nota_interna'
                             ? 'border-amber-200 dark:border-amber-800 bg-amber-50 dark:bg-amber-950/50 text-amber-950 dark:text-amber-100'
-                            : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-800/70 text-slate-800 dark:text-slate-200'
+                            : 'border-slate-200/80 dark:border-slate-800 brand-card-strong text-slate-800 dark:text-slate-200'
                         }`}
                       >
                         <div className="flex items-center justify-between gap-2 text-[11px] text-slate-500 dark:text-slate-400 mb-1">

@@ -31,10 +31,10 @@ export function AppUpdateNotice() {
       aria-modal="true"
       aria-labelledby="app-update-title"
     >
-      <div className="w-full max-w-sm rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-2xl p-5 space-y-4">
+      <div className="w-full max-w-sm rounded-2xl border border-slate-200/80 dark:border-slate-800 brand-card shadow-2xl p-5 space-y-4">
         <div className="flex items-start gap-3">
-          <div className="h-10 w-10 rounded-xl bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800/70 flex items-center justify-center shrink-0">
-            <Download className="h-5 w-5 text-blue-600 dark:text-blue-400" aria-hidden="true" />
+          <div className="h-10 w-10 rounded-xl brand-badge flex items-center justify-center shrink-0">
+            <Download className="h-5 w-5" aria-hidden="true" />
           </div>
           <div className="min-w-0">
             <h2
@@ -68,7 +68,7 @@ export function AppUpdateNotice() {
             href={updateInfo.downloadUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="min-h-[42px] inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700 transition-colors"
+            className="min-h-[42px] inline-flex items-center justify-center gap-2 rounded-xl brand-btn px-4 py-2 text-sm font-semibold transition-all"
           >
             <Download className="h-4 w-4" aria-hidden="true" />
             <span>Atualizar</span>

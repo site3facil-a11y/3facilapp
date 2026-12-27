@@ -20,6 +20,7 @@ import { authApi, storesApi, uploadsApi } from '../services/api';
 import type { StoreInfo } from '../types/api';
 import { getPublicStoreUrl, resolveMediaUrl } from '../utils/formatters';
 import { compressImageFile } from '../utils/imageCompressor';
+import { getSegmentDefaultColor } from '../utils/storeTheme';
 
 interface StoreFormState {
   name: string;
@@ -52,7 +53,7 @@ function toFormState(store: StoreInfo | null, fallbackEmail?: string): StoreForm
     ownerName: store?.ownerName || '',
     ownerDocument: store?.ownerDocument || '',
     logoUrl: store?.logoUrl || store?.logo || '',
-    themeColor: store?.themeColor || '#2563eb',
+    themeColor: store?.themeColor || getSegmentDefaultColor(store?.type),
     address: store?.address || '',
     neighborhood: store?.neighborhood || '',
     city: store?.city || '',
@@ -153,7 +154,7 @@ export function LojaPage() {
         ownerName: form.ownerName.trim(),
         ownerDocument: form.ownerDocument.trim(),
         logoUrl: form.logoUrl.trim(),
-        themeColor: form.themeColor.trim() || '#2563eb',
+        themeColor: form.themeColor.trim() || getSegmentDefaultColor(store?.type),
         address: form.address.trim(),
         neighborhood: form.neighborhood.trim(),
         city: form.city.trim(),
@@ -194,7 +195,7 @@ export function LojaPage() {
   }
 
   const inputCls =
-    'w-full min-h-[42px] rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/80 px-3.5 py-2 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:border-blue-600 dark:focus:border-blue-500 focus:outline-none';
+    'w-full min-h-[42px] rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/80 px-3.5 py-2 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 brand-focus';
   const labelCls = 'block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5';
 
   const qrUrl = publicUrl
@@ -223,17 +224,19 @@ export function LojaPage() {
 
         {isLoadingStore && (
           <div className="inline-flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
-            <Loader2 className="h-4 w-4 animate-spin text-blue-600 dark:text-blue-400" />
+            <Loader2 className="h-4 w-4 animate-spin brand-text" />
             <span>Sincronizando perfil...</span>
           </div>
         )}
       </div>
 
       {/* Vitrine Pública Card */}
-      <section className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-4">
+      <section className="overflow-hidden rounded-2xl border border-slate-200/80 dark:border-slate-800 brand-card-strong">
+        <div className="h-1 w-full brand-strip" aria-hidden="true" />
+        <div className="p-5 space-y-4">
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-start gap-3 min-w-0">
-            <div className="h-10 w-10 rounded-xl bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800 flex items-center justify-center text-blue-600 dark:text-blue-400 shrink-0">
+            <div className="h-10 w-10 rounded-xl brand-badge flex items-center justify-center shrink-0">
               <Globe className="h-5 w-5" />
             </div>
             <div className="min-w-0">
@@ -249,8 +252,8 @@ export function LojaPage() {
 
         {publicUrl ? (
           <>
-            <div className="rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950/60 px-3.5 py-2.5 flex items-center justify-between gap-2">
-              <span className="font-mono text-xs sm:text-sm text-slate-800 dark:text-slate-200 truncate">
+            <div className="rounded-xl border border-slate-200/70 dark:border-slate-700/80 brand-stage-tile px-3.5 py-2.5 flex items-center justify-between gap-2">
+              <span className="font-mono text-xs sm:text-sm brand-text truncate">
                 {publicUrl}
               </span>
               <button
@@ -277,7 +280,7 @@ export function LojaPage() {
                 href={publicUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="min-h-[40px] inline-flex items-center gap-1.5 rounded-xl bg-blue-600 px-4 py-2 text-xs font-semibold text-white hover:bg-blue-700 transition-colors whitespace-nowrap"
+                className="min-h-[40px] inline-flex items-center gap-1.5 rounded-xl brand-btn px-4 py-2 text-xs font-semibold transition-all whitespace-nowrap"
               >
                 <span>Abrir vitrine</span>
                 <ExternalLink className="h-3.5 w-3.5" />
@@ -323,6 +326,7 @@ export function LojaPage() {
             O endereço público (slug) ainda não foi retornado pela API para esta sessão. Toque em atualizar no Dashboard ou entre novamente caso tenha acabado de criar a loja.
           </div>
         )}
+        </div>
       </section>
 
       {error !== null && <ErrorBanner error={error} onDismiss={() => setError(null)} />}
@@ -337,10 +341,13 @@ export function LojaPage() {
       {/* Formulário de Configurações da Loja */}
       <form onSubmit={handleSave} className="space-y-6">
         {/* Identidade visual */}
-        <section className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-4">
+        <section className="rounded-2xl border border-slate-200/80 dark:border-slate-800 brand-card p-5 space-y-4">
           <div className="flex items-center justify-between gap-3">
-            <h2 className="font-display text-base font-semibold text-slate-900 dark:text-white">
-              Identidade e Dados Comerciais
+            <h2 className="font-display text-base font-semibold text-slate-900 dark:text-white inline-flex items-center gap-2">
+              <span className="h-7 w-7 rounded-lg brand-badge inline-flex items-center justify-center shrink-0" aria-hidden="true">
+                <Store className="h-4 w-4" />
+              </span>
+              <span>Identidade e Dados Comerciais</span>
             </h2>
 
             <label className="inline-flex items-center gap-2 cursor-pointer select-none">
@@ -348,7 +355,7 @@ export function LojaPage() {
                 type="checkbox"
                 checked={form.isPublished}
                 onChange={(e) => setForm({ ...form, isPublished: e.target.checked })}
-                className="h-4 w-4 rounded border-slate-300 dark:border-slate-600 accent-blue-600"
+                className="h-4 w-4 rounded border-slate-300 dark:border-slate-600 brand-accent"
               />
               <span className="text-xs font-medium text-slate-700 dark:text-slate-300">
                 Vitrine publicada
@@ -382,7 +389,7 @@ export function LojaPage() {
                   {isUploadingLogo ? (
                     <Loader2 className="h-3.5 w-3.5 animate-spin" />
                   ) : (
-                    <ImagePlus className="h-3.5 w-3.5 text-blue-600 dark:text-blue-400" />
+                    <ImagePlus className="h-3.5 w-3.5 brand-text" />
                   )}
                   <span>{isUploadingLogo ? 'Enviando...' : 'Enviar logotipo'}</span>
                 </button>
@@ -461,7 +468,7 @@ export function LojaPage() {
               <div className="flex items-center gap-2">
                 <input
                   type="color"
-                  value={form.themeColor || '#2563eb'}
+                  value={form.themeColor || getSegmentDefaultColor(store?.type)}
                   onChange={(e) => setForm({ ...form, themeColor: e.target.value })}
                   className="h-10 w-12 rounded-xl border border-slate-200 dark:border-slate-700 bg-transparent cursor-pointer p-0.5 shrink-0"
                 />
@@ -499,7 +506,7 @@ export function LojaPage() {
         </section>
 
         {/* Endereço & Sobre */}
-        <section className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-4">
+        <section className="rounded-2xl border border-slate-200/80 dark:border-slate-800 brand-card p-5 space-y-4">
           <h2 className="font-display text-base font-semibold text-slate-900 dark:text-white">
             Localização e Descrição
           </h2>
@@ -557,7 +564,7 @@ export function LojaPage() {
               value={form.description}
               onChange={(e) => setForm({ ...form, description: e.target.value })}
               placeholder="Conte sobre sua loja, atendimento, garantia e diferenciais..."
-              className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/80 px-3.5 py-2.5 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:border-blue-600 dark:focus:border-blue-500 focus:outline-none"
+              className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/80 px-3.5 py-2.5 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 brand-focus"
             />
           </div>
 
@@ -565,7 +572,7 @@ export function LojaPage() {
             <button
               type="submit"
               disabled={isSaving || !storeId}
-              className="min-h-[44px] inline-flex items-center gap-2 rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-700 transition-colors disabled:opacity-60"
+              className="min-h-[44px] inline-flex items-center gap-2 rounded-xl brand-btn px-5 py-2.5 text-sm font-semibold transition-all disabled:opacity-60"
             >
               <Save className="h-4 w-4" />
               <span>{isSaving ? 'Salvando...' : 'Salvar configurações'}</span>
@@ -575,11 +582,14 @@ export function LojaPage() {
       </form>
 
       {/* Segurança da Conta */}
-      <section className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-3">
+      <section className="rounded-2xl border border-slate-200/80 dark:border-slate-800 brand-card p-5 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 className="font-display text-base font-semibold text-slate-900 dark:text-white">
-              Segurança da Conta
+            <h2 className="font-display text-base font-semibold text-slate-900 dark:text-white inline-flex items-center gap-2">
+              <span className="h-7 w-7 rounded-lg brand-badge inline-flex items-center justify-center shrink-0" aria-hidden="true">
+                <KeyRound className="h-4 w-4" />
+              </span>
+              <span>Segurança da Conta</span>
             </h2>
             <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
               E-mail de acesso atual: <span className="font-mono text-slate-700 dark:text-slate-300">{user?.email || form.email}</span>
@@ -592,7 +602,7 @@ export function LojaPage() {
             onClick={handlePasswordReset}
             className="min-h-[40px] inline-flex items-center gap-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-4 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors whitespace-nowrap disabled:opacity-60"
           >
-            <KeyRound className="h-3.5 w-3.5 text-blue-600 dark:text-blue-400" />
+            <KeyRound className="h-3.5 w-3.5 brand-text" />
             <span>{isSendingReset ? 'Enviando...' : 'Redefinir senha por e-mail'}</span>
           </button>
         </div>

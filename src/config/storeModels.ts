@@ -185,9 +185,9 @@ export function getLeadStatusTone(status: LeadStatus | string): {
   switch (status) {
     case 'novo':
       return {
-        text: 'text-blue-700 dark:text-blue-400',
-        bg: 'bg-blue-50 dark:bg-blue-950/50',
-        border: 'border-blue-200 dark:border-blue-800',
+        text: 'brand-text',
+        bg: 'brand-badge',
+        border: 'brand-border',
       };
     case 'em_contato':
       return {

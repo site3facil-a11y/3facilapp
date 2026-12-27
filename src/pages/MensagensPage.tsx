@@ -336,8 +336,11 @@ export function MensagensPage({
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="font-display text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
-            Mensagens
+          <h1 className="font-display text-2xl font-bold tracking-tight text-slate-900 dark:text-white inline-flex items-center gap-2.5">
+            <span className="h-8 w-8 rounded-lg brand-badge inline-flex items-center justify-center shrink-0" aria-hidden="true">
+              <MessageSquare className="h-4 w-4" />
+            </span>
+            <span>Mensagens</span>
           </h1>
           <p className="mt-0.5 text-sm text-slate-600 dark:text-slate-400">
             Caixa de entrada ordenada por última atividade com atendimento multicanal.
@@ -348,7 +351,7 @@ export function MensagensPage({
       {inboxError !== null && <ErrorBanner error={inboxError} onRetry={fetchInbox} />}
 
       <div
-        className={`rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden grid grid-cols-1 ${
+        className={`rounded-2xl border border-slate-200/80 dark:border-slate-800 brand-card overflow-hidden grid grid-cols-1 ${
           isMobileLayout
             ? 'min-h-[540px]'
             : 'lg:grid-cols-12 min-h-[580px] lg:h-[calc(100vh-11rem)]'
@@ -377,7 +380,7 @@ export function MensagensPage({
                 value={searchInput}
                 onChange={(e) => setSearchInput(e.target.value)}
                 placeholder="Buscar cliente ou anúncio..."
-                className="w-full min-h-[40px] rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 pl-9 pr-3 py-1.5 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:border-blue-600 dark:focus:border-blue-500 focus:bg-white dark:focus:bg-slate-800 focus:outline-none"
+                className="w-full min-h-[40px] rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 pl-9 pr-3 py-1.5 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 brand-focus focus:bg-white dark:focus:bg-slate-800"
               />
             </div>
 
@@ -388,10 +391,10 @@ export function MensagensPage({
                   setPage(1);
                   setUnreadOnly(false);
                 }}
-                className={`min-h-[34px] rounded-lg px-3 py-1 text-xs font-medium transition-colors ${
+                className={`min-h-[34px] rounded-lg px-3 py-1 text-xs transition-all ${
                   !unreadOnly
-                    ? 'bg-blue-600 text-white'
-                    : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
+                    ? 'brand-btn font-semibold'
+                    : 'bg-slate-100 dark:bg-slate-800 font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
                 }`}
               >
                 Todas
@@ -402,10 +405,10 @@ export function MensagensPage({
                   setPage(1);
                   setUnreadOnly(true);
                 }}
-                className={`min-h-[34px] rounded-lg px-3 py-1 text-xs font-medium transition-colors ${
+                className={`min-h-[34px] rounded-lg px-3 py-1 text-xs transition-all ${
                   unreadOnly
-                    ? 'bg-blue-600 text-white'
-                    : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
+                    ? 'brand-btn font-semibold'
+                    : 'bg-slate-100 dark:bg-slate-800 font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
                 }`}
               >
                 Não lidas
@@ -445,12 +448,12 @@ export function MensagensPage({
                     key={threadId}
                     type="button"
                     onClick={() => setSelectedLeadId(threadId)}
-                    className={`w-full text-left px-4 py-3.5 transition-colors flex flex-col gap-1 ${
+                    className={`w-full text-left px-4 py-3.5 transition-all flex flex-col gap-1 ${
                       isSelected
-                        ? 'bg-blue-50/90 dark:bg-blue-950/50'
+                        ? 'brand-selected-row'
                         : hasUnread
-                          ? 'bg-indigo-50/50 dark:bg-indigo-950/30 hover:bg-indigo-50 dark:hover:bg-indigo-950/50'
-                          : 'hover:bg-slate-50 dark:hover:bg-slate-800/50'
+                          ? 'brand-unread-row hover:brightness-95 dark:hover:brightness-110'
+                          : 'hover:bg-slate-50/70 dark:hover:bg-slate-800/50'
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2">
@@ -469,7 +472,7 @@ export function MensagensPage({
                     </div>
 
                     {thread.itemTitle && (
-                      <p className="text-xs text-blue-600 dark:text-blue-400 font-medium truncate">
+                      <p className="text-xs brand-text font-medium truncate">
                         {thread.itemTitle}
                       </p>
                     )}
@@ -483,7 +486,7 @@ export function MensagensPage({
                         {thread.lastMessagePreview || 'Sem mensagens ainda'}
                       </p>
                       {hasUnread && (
-                        <span className="inline-flex min-w-[20px] h-5 items-center justify-center rounded-md bg-blue-600 px-1.5 text-[11px] font-semibold text-white tabular-nums shrink-0">
+                        <span className="inline-flex min-w-[20px] h-5 items-center justify-center rounded-md brand-btn px-1.5 text-[11px] font-semibold tabular-nums shrink-0">
                           {thread.unreadCount}
                         </span>
                       )}
@@ -495,7 +498,7 @@ export function MensagensPage({
           </div>
 
           {!isLoadingInbox && threads.length > 0 && (
-            <div className="px-3.5 pb-3.5 bg-white dark:bg-slate-900">
+            <div className="px-3.5 pb-3.5 brand-card">
               <PaginationBar pagination={pagination} onPageChange={(p) => setPage(p)} />
             </div>
           )}
@@ -525,7 +528,7 @@ export function MensagensPage({
           ) : (
             <>
               {/* Cabeçalho da conversa */}
-              <div className="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
+              <div className="brand-card-strong border-b border-slate-200/80 dark:border-slate-800 px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-3 min-w-0">
                   <button
                     type="button"
@@ -652,7 +655,7 @@ export function MensagensPage({
                               ? 'bg-amber-50 dark:bg-amber-950/50 border-amber-200 dark:border-amber-800 text-amber-950 dark:text-amber-100'
                               : isInbound
                                 ? 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-900 dark:text-slate-100'
-                                : 'bg-blue-600 border-blue-600 text-white'
+                                : 'brand-btn border-transparent'
                           }`}
                         >
                           <div
@@ -661,7 +664,7 @@ export function MensagensPage({
                                 ? 'text-amber-800 dark:text-amber-300'
                                 : isInbound
                                   ? 'text-slate-500 dark:text-slate-400'
-                                  : 'text-blue-100'
+                                  : 'brand-on-primary-muted'
                             }`}
                           >
                             {isNote && (
@@ -697,7 +700,7 @@ export function MensagensPage({
                                 ? 'text-amber-700 dark:text-amber-400'
                                 : isInbound
                                   ? 'text-slate-400 dark:text-slate-500'
-                                  : 'text-blue-100/90'
+                                  : 'brand-on-primary-muted'
                             }`}
                           >
                             {formatDateTime(msg.createdAt)}
@@ -718,7 +721,7 @@ export function MensagensPage({
               {/* Composer */}
               <form
                 onSubmit={(e) => handleSend(e)}
-                className="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 p-3.5 sm:p-4 space-y-3"
+                className="brand-card-strong border-t border-slate-200/80 dark:border-slate-800 p-3.5 sm:p-4 space-y-3"
               >
                 <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5">
                   {CHANNEL_OPTIONS.map((opt) => {
@@ -728,12 +731,12 @@ export function MensagensPage({
                         key={opt.id}
                         type="button"
                         onClick={() => setChannel(opt.id)}
-                        className={`min-h-[34px] rounded-lg px-3 py-1 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
+                        className={`min-h-[34px] rounded-lg px-3 py-1 text-xs transition-all whitespace-nowrap shrink-0 ${
                           active
                             ? opt.id === 'nota_interna'
-                              ? 'bg-amber-600 text-white'
-                              : 'bg-blue-600 text-white'
-                            : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
+                              ? 'bg-amber-600 text-white font-semibold'
+                              : 'brand-btn font-semibold'
+                            : 'bg-slate-100 dark:bg-slate-800 font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
                         }`}
                       >
                         {opt.label}
@@ -748,7 +751,7 @@ export function MensagensPage({
                     value={subject}
                     onChange={(e) => setSubject(e.target.value)}
                     placeholder="Assunto do e-mail (opcional)"
-                    className="w-full min-h-[38px] rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/80 px-3 py-1.5 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:border-blue-600 dark:focus:border-blue-500 focus:outline-none"
+                    className="w-full min-h-[38px] rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/80 px-3 py-1.5 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 brand-focus"
                   />
                 )}
 
@@ -798,7 +801,7 @@ export function MensagensPage({
                           onClick={() =>
                             setContent((prev) => (prev.trim() ? `${prev.trim()} ${tpl.text}` : tpl.text))
                           }
-                          className="min-h-[30px] rounded-full border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2.5 py-1 text-[11px] font-medium text-slate-600 dark:text-slate-300 hover:border-blue-400 hover:text-blue-700 dark:hover:text-blue-300 transition-colors whitespace-nowrap shrink-0"
+                          className="min-h-[30px] rounded-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-2.5 py-1 text-[11px] font-medium text-slate-600 dark:text-slate-300 brand-hover-border hover:opacity-90 transition-colors whitespace-nowrap shrink-0"
                         >
                           {tpl.label}
                         </button>
@@ -821,7 +824,7 @@ export function MensagensPage({
                             ? 'Resumo do contato feito pelo WhatsApp...'
                             : 'Digite sua resposta para o cliente...'
                     }
-                    className="flex-1 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/80 px-3.5 py-2.5 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:border-blue-600 dark:focus:border-blue-500 focus:outline-none resize-none"
+                    className="flex-1 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/80 px-3.5 py-2.5 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 brand-focus resize-none"
                   />
 
                   <div className="flex sm:flex-col justify-end gap-2 shrink-0">
@@ -842,10 +845,10 @@ export function MensagensPage({
                       <button
                         type="submit"
                         disabled={isSending || !content.trim()}
-                        className={`min-h-[44px] inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold text-white transition-colors whitespace-nowrap disabled:opacity-50 ${
+                        className={`min-h-[44px] inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold transition-all whitespace-nowrap disabled:opacity-50 ${
                           channel === 'nota_interna'
-                            ? 'bg-amber-600 hover:bg-amber-700'
-                            : 'bg-blue-600 hover:bg-blue-700'
+                            ? 'bg-amber-600 text-white hover:bg-amber-700'
+                            : 'brand-btn'
                         }`}
                       >
                         <Send className="h-4 w-4" />

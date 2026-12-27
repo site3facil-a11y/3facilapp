@@ -154,7 +154,7 @@ export function AppShell({ activeTab, onSelectTab, children }: AppShellProps) {
 
           <div className="px-4 py-4 border-b border-slate-200 dark:border-slate-800 space-y-2.5">
             <div className="flex items-start gap-2.5">
-              <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 shrink-0">
+              <div className="flex h-9 w-9 items-center justify-center rounded-lg brand-badge shrink-0">
                 <Store className="h-4 w-4" aria-hidden="true" />
               </div>
               <div className="min-w-0">
@@ -188,7 +188,7 @@ export function AppShell({ activeTab, onSelectTab, children }: AppShellProps) {
                 href={publicStoreUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full min-h-[34px] inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 px-2.5 py-1.5 text-xs font-medium text-blue-600 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/50 transition-colors"
+                className="w-full min-h-[34px] inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-200/80 dark:border-slate-700 brand-card px-2.5 py-1.5 text-xs font-semibold brand-text hover:brightness-95 dark:hover:brightness-110 transition-all"
               >
                 <span>Ver vitrine pública</span>
                 <ExternalLink className="h-3.5 w-3.5" />
@@ -326,7 +326,7 @@ export function AppShell({ activeTab, onSelectTab, children }: AppShellProps) {
       >
         {(pullDistance > 0 || isRefreshing) && (
           <div
-            className="flex items-center justify-center overflow-hidden transition-all duration-150 text-xs font-medium text-blue-600 dark:text-blue-400"
+            className="flex items-center justify-center overflow-hidden transition-all duration-150 text-xs font-medium brand-text"
             style={{ height: `${Math.max(pullDistance, isRefreshing ? 44 : 0)}px` }}
             aria-live="polite"
           >

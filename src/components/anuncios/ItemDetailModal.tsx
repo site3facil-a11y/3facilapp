@@ -167,7 +167,7 @@ export function ItemDetailModal({
       role="dialog"
       aria-modal="true"
     >
-      <div className="w-full max-w-2xl max-h-[90vh] flex flex-col rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-2xl overflow-hidden">
+      <div className="w-full max-w-2xl max-h-[90vh] flex flex-col rounded-2xl border border-slate-200/80 dark:border-slate-800 brand-card shadow-2xl overflow-hidden">
         <div className="flex items-center justify-between gap-4 border-b border-slate-200 dark:border-slate-800 px-5 py-4">
           <h2 className="font-display text-base font-semibold text-slate-900 dark:text-white truncate">
             {item?.title || 'Detalhes do anúncio'}
@@ -187,7 +187,7 @@ export function ItemDetailModal({
 
           {isLoading ? (
             <div className="py-12 flex items-center justify-center gap-2 text-slate-500 dark:text-slate-400">
-              <Loader2 className="h-5 w-5 animate-spin text-blue-600 dark:text-blue-400" />
+              <Loader2 className="h-5 w-5 animate-spin brand-text" />
               <span className="text-sm">Carregando anúncio...</span>
             </div>
           ) : item ? (
@@ -210,7 +210,7 @@ export function ItemDetailModal({
                           type="button"
                           onClick={() => setActiveImgIdx(i)}
                           className={`h-14 w-20 rounded-lg overflow-hidden border-2 shrink-0 ${
-                            i === activeImgIdx ? 'border-blue-600 dark:border-blue-500' : 'border-transparent opacity-70'
+                            i === activeImgIdx ? 'brand-border' : 'border-transparent opacity-70'
                           }`}
                         >
                           <img
@@ -240,7 +240,7 @@ export function ItemDetailModal({
                         <span className="mx-1.5 text-slate-300 dark:text-slate-700" aria-hidden="true">
                           ·
                         </span>
-                        <span className="font-medium text-blue-600 dark:text-blue-400">Em destaque</span>
+                        <span className="font-semibold brand-text">Em destaque</span>
                       </>
                     )}
                     {item.updatedAt && (
@@ -287,7 +287,7 @@ export function ItemDetailModal({
                       href={publicItemUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="min-h-[38px] inline-flex items-center gap-1.5 rounded-xl border border-blue-200 dark:border-blue-800 bg-blue-50 dark:bg-blue-950/50 px-3 py-1.5 text-xs font-medium text-blue-700 dark:text-blue-300 hover:bg-blue-100 dark:hover:bg-blue-900/50 whitespace-nowrap"
+                      className="min-h-[38px] inline-flex items-center gap-1.5 rounded-xl border brand-chip-active px-3 py-1.5 text-xs font-semibold hover:brightness-95 dark:hover:brightness-110 transition-all whitespace-nowrap"
                     >
                       <span>Ver no site</span>
                       <ExternalLink className="h-3.5 w-3.5" />
@@ -311,7 +311,7 @@ export function ItemDetailModal({
                     {buildSpecs(item).map((row) => (
                       <div
                         key={row.label}
-                        className="flex items-start justify-between gap-4 px-4 py-2.5 bg-white dark:bg-slate-900"
+                        className="flex items-start justify-between gap-4 px-4 py-2.5 brand-card-strong"
                       >
                         <dt className="text-slate-500 dark:text-slate-400 shrink-0">{row.label}</dt>
                         <dd className="font-medium text-slate-900 dark:text-white text-right">{row.value}</dd>
@@ -325,7 +325,7 @@ export function ItemDetailModal({
         </div>
 
         {item && (
-          <div className="border-t border-slate-200 dark:border-slate-800 px-5 py-3.5 bg-slate-50 dark:bg-slate-950/60 flex items-center justify-between gap-3">
+          <div className="border-t border-slate-200/80 dark:border-slate-800 px-5 py-3.5 brand-card-strong flex items-center justify-between gap-3">
             <button
               type="button"
               onClick={() => onDelete(item)}
@@ -338,7 +338,7 @@ export function ItemDetailModal({
             <button
               type="button"
               onClick={() => onEdit(item.id)}
-              className="min-h-[42px] inline-flex items-center gap-1.5 rounded-xl bg-blue-600 px-4 py-2 text-xs font-semibold text-white hover:bg-blue-700 transition-colors"
+              className="min-h-[42px] inline-flex items-center gap-1.5 rounded-xl brand-btn px-4 py-2 text-xs font-semibold transition-all"
             >
               <Edit3 className="h-4 w-4" />
               <span>Editar anúncio</span>

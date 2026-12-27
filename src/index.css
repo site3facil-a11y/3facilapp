@@ -44,12 +44,23 @@
   --brand-stage-bg-dark: #12203a;
   --brand-badge-bg-light: #e2ecfc;
   --brand-badge-bg-dark: #16284d;
+  --brand-border-light: #c2d4f8;
+  --brand-border-dark: #21407a;
+  --brand-selected-bg-light: #e5eefc;
+  --brand-selected-bg-dark: #152647;
+  --brand-unread-bg-light: #eff4fd;
+  --brand-unread-bg-dark: #12213d;
+  --brand-on-primary-muted: rgba(255, 255, 255, 0.85);
+  --brand-ring: rgba(37, 99, 235, 0.22);
 
   --brand-text: var(--brand-text-light);
   --brand-card-bg: var(--brand-card-bg-light);
   --brand-card-bg-strong: var(--brand-card-bg-strong-light);
   --brand-stage-bg: var(--brand-stage-bg-light);
   --brand-badge-bg: var(--brand-badge-bg-light);
+  --brand-border: var(--brand-border-light);
+  --brand-selected-bg: var(--brand-selected-bg-light);
+  --brand-unread-bg: var(--brand-unread-bg-light);
 }
 
 .dark {
@@ -58,6 +69,9 @@
   --brand-card-bg-strong: var(--brand-card-bg-strong-dark);
   --brand-stage-bg: var(--brand-stage-bg-dark);
   --brand-badge-bg: var(--brand-badge-bg-dark);
+  --brand-border: var(--brand-border-dark);
+  --brand-selected-bg: var(--brand-selected-bg-dark);
+  --brand-unread-bg: var(--brand-unread-bg-dark);
 }
 
 .brand-card {
@@ -77,8 +91,34 @@
   color: var(--brand-text);
 }
 
+.brand-chip-active {
+  background-color: var(--brand-badge-bg);
+  border-color: var(--brand-border);
+  color: var(--brand-text);
+}
+
+.brand-border {
+  border-color: var(--brand-border);
+}
+
+.brand-hover-border:hover {
+  border-color: var(--brand-border);
+}
+
+.brand-selected-row {
+  background-color: var(--brand-selected-bg);
+}
+
+.brand-unread-row {
+  background-color: var(--brand-unread-bg);
+}
+
 .brand-text {
   color: var(--brand-text);
+}
+
+.brand-group-hover-text {
+  transition: color 150ms ease;
 }
 
 .group:hover .brand-group-hover-text {
@@ -94,7 +134,20 @@
   filter: brightness(0.93);
 }
 
+.brand-on-primary-muted {
+  color: var(--brand-on-primary-muted);
+}
+
+.brand-accent {
+  accent-color: var(--brand-primary);
+}
+
+.brand-focus:focus {
+  border-color: var(--brand-text);
+  outline: none;
+  box-shadow: 0 0 0 2px var(--brand-ring);
+}
+
 .brand-strip {
   background: linear-gradient(90deg, var(--brand-primary), var(--brand-strip-end));
 }
-

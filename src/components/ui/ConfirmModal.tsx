@@ -81,10 +81,10 @@ export function ConfirmModal({
             type="button"
             disabled={isLoading}
             onClick={onConfirm}
-            className={`min-h-[44px] rounded-xl px-4 py-2 text-sm font-medium text-white transition-colors whitespace-nowrap shrink-0 disabled:opacity-60 ${
+            className={`min-h-[44px] rounded-xl px-4 py-2 text-sm font-medium transition-all whitespace-nowrap shrink-0 disabled:opacity-60 ${
               destructive
-                ? 'bg-rose-600 hover:bg-rose-700'
-                : 'bg-blue-600 hover:bg-blue-700'
+                ? 'bg-rose-600 text-white hover:bg-rose-700'
+                : 'brand-btn font-semibold'
             }`}
           >
             {isLoading ? 'Processando...' : confirmLabel}

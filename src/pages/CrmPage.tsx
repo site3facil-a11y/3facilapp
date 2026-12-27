@@ -176,25 +176,28 @@ export function CrmPage({
       {/* Header */}
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="font-display text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
-            CRM — Funil de {storeCfg.label}
+          <h1 className="font-display text-2xl font-bold tracking-tight text-slate-900 dark:text-white inline-flex items-center gap-2.5">
+            <span className="h-8 w-8 rounded-lg brand-badge inline-flex items-center justify-center shrink-0" aria-hidden="true">
+              <Kanban className="h-4 w-4" />
+            </span>
+            <span>CRM — Funil de {storeCfg.label}</span>
           </h1>
           <p className="mt-0.5 text-sm text-slate-600 dark:text-slate-400">
             Acompanhe cada cliente pelas etapas personalizadas do seu segmento.
           </p>
         </div>
 
-        <div className="inline-flex items-center rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-1">
+        <div className="inline-flex items-center rounded-xl border border-slate-200/80 dark:border-slate-800 brand-card p-1">
           <button
             type="button"
             onClick={() => {
               setPage(1);
               setViewMode('kanban');
             }}
-            className={`min-h-[38px] inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap ${
+            className={`min-h-[38px] inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs transition-all whitespace-nowrap ${
               viewMode === 'kanban'
-                ? 'bg-blue-600 text-white'
-                : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+                ? 'brand-btn font-semibold'
+                : 'font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
             }`}
           >
             <Kanban className="h-3.5 w-3.5" />
@@ -206,10 +209,10 @@ export function CrmPage({
               setPage(1);
               setViewMode('list');
             }}
-            className={`min-h-[38px] inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap ${
+            className={`min-h-[38px] inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs transition-all whitespace-nowrap ${
               viewMode === 'list'
-                ? 'bg-blue-600 text-white'
-                : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+                ? 'brand-btn font-semibold'
+                : 'font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
             }`}
           >
             <List className="h-3.5 w-3.5" />
@@ -219,7 +222,7 @@ export function CrmPage({
       </div>
 
       {/* Filters */}
-      <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 space-y-3">
+      <div className="rounded-2xl border border-slate-200/80 dark:border-slate-800 brand-card p-4 space-y-3">
         <div className="relative">
           <Search
             className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400 dark:text-slate-500"
@@ -230,7 +233,7 @@ export function CrmPage({
             value={searchInput}
             onChange={(e) => setSearchInput(e.target.value)}
             placeholder="Buscar por nome do cliente, e-mail, telefone ou anúncio..."
-            className="w-full min-h-[42px] rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 pl-10 pr-3.5 py-2 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:border-blue-600 dark:focus:border-blue-500 focus:bg-white dark:focus:bg-slate-800 focus:outline-none"
+            className="w-full min-h-[42px] rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 pl-10 pr-3.5 py-2 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 brand-focus focus:bg-white dark:focus:bg-slate-800"
           />
         </div>
 
@@ -245,10 +248,10 @@ export function CrmPage({
                   setPage(1);
                   setStatusFilter(tab.value);
                 }}
-                className={`min-h-[36px] rounded-lg px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap ${
+                className={`min-h-[36px] rounded-lg px-3 py-1.5 text-xs transition-all whitespace-nowrap ${
                   active
-                    ? 'bg-blue-600 text-white'
-                    : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 hover:text-slate-900 dark:hover:text-white'
+                    ? 'brand-btn font-semibold'
+                    : 'bg-slate-100 dark:bg-slate-800 font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 hover:text-slate-900 dark:hover:text-white'
                 }`}
               >
                 {tab.label}
@@ -269,7 +272,7 @@ export function CrmPage({
           {storeCfg.funnelStages.map((s) => (
             <div
               key={s.status}
-              className="h-64 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 animate-pulse space-y-3"
+              className="h-64 rounded-2xl border border-slate-200/80 dark:border-slate-800 brand-card p-4 animate-pulse space-y-3"
             >
               <div className="h-4 w-28 rounded bg-slate-200 dark:bg-slate-800" />
               <div className="h-20 rounded-xl bg-slate-100 dark:bg-slate-800/60" />
@@ -304,7 +307,7 @@ export function CrmPage({
                       setDraggingLeadId(null);
                     }
                   }}
-                  className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-100/70 dark:bg-slate-900/60 p-3.5 flex flex-col min-h-[260px]"
+                  className="rounded-2xl border border-slate-200/80 dark:border-slate-800 brand-stage-tile p-3.5 flex flex-col min-h-[260px]"
                 >
                   <div className="flex items-center justify-between gap-2 pb-3 border-b border-slate-200/80 dark:border-slate-800">
                     <div className="min-w-0">
@@ -313,7 +316,7 @@ export function CrmPage({
                       </h2>
                       <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">{stage.description}</p>
                     </div>
-                    <span className="font-mono text-xs font-semibold text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg px-2 py-0.5 tabular-nums shrink-0">
+                    <span className="font-mono text-xs font-semibold brand-badge rounded-lg px-2 py-0.5 tabular-nums shrink-0">
                       {stageLeads.length}
                     </span>
                   </div>
@@ -344,7 +347,7 @@ export function CrmPage({
                             draggable
                             onDragStart={() => setDraggingLeadId(lead.id)}
                             onDragEnd={() => setDraggingLeadId(null)}
-                            className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-3.5 hover:border-blue-600/50 dark:hover:border-blue-500/60 transition-colors space-y-2.5"
+                            className="rounded-xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-3.5 brand-hover-border transition-colors space-y-2.5"
                           >
                             <button
                               type="button"
@@ -356,7 +359,7 @@ export function CrmPage({
                                   {lead.clientName}
                                 </p>
                                 {(lead.unreadCount ?? 0) > 0 && (
-                                  <span className="text-[11px] font-semibold text-blue-600 dark:text-blue-400 tabular-nums shrink-0">
+                                  <span className="inline-flex items-center rounded-md brand-badge px-1.5 py-0.5 text-[11px] font-semibold tabular-nums shrink-0">
                                     {lead.unreadCount} nova{(lead.unreadCount ?? 0) > 1 ? 's' : ''}
                                   </span>
                                 )}
@@ -392,7 +395,7 @@ export function CrmPage({
                                 onChange={(e) =>
                                   handleMoveStage(lead.id, e.target.value as LeadStatus)
                                 }
-                                className="min-h-[32px] max-w-[155px] rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2 py-1 text-[11px] font-medium text-slate-700 dark:text-slate-200 focus:border-blue-600 dark:focus:border-blue-500 focus:outline-none"
+                                className="min-h-[32px] max-w-[155px] rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2 py-1 text-[11px] font-medium text-slate-700 dark:text-slate-200 brand-focus"
                               >
                                 {storeCfg.funnelStages.map((opt) => (
                                   <option key={opt.status} value={opt.status}>
@@ -406,7 +409,7 @@ export function CrmPage({
                                 type="button"
                                 onClick={() => onOpenLeadInMessages(lead.id)}
                                 aria-label={`Mensagens de ${lead.clientName}`}
-                                className="min-h-[32px] min-w-[32px] inline-flex items-center justify-center rounded-lg text-blue-600 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/50 transition-colors"
+                                className="min-h-[32px] min-w-[32px] inline-flex items-center justify-center rounded-lg brand-badge hover:brightness-95 dark:hover:brightness-110 transition-all"
                               >
                                 <MessageSquare className="h-4 w-4" />
                               </button>
@@ -423,7 +426,7 @@ export function CrmPage({
         </div>
       ) : (
         /* List View (also shown when filtering Arquivados) */
-        <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden">
+        <div className="rounded-2xl border border-slate-200/80 dark:border-slate-800 brand-card overflow-hidden">
           {statusFilter === 'arquivado' && (
             <div className="flex items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 px-4 py-3">
               <div className="flex items-center gap-2">
@@ -476,8 +479,8 @@ export function CrmPage({
                           · {getLeadStatusLabel(storeType, lead.status)}
                         </span>
                         {(lead.unreadCount ?? 0) > 0 && (
-                          <span className="text-xs font-semibold text-blue-600 dark:text-blue-400 tabular-nums">
-                            · {lead.unreadCount} não lida{(lead.unreadCount ?? 0) > 1 ? 's' : ''}
+                          <span className="inline-flex items-center rounded-md brand-badge px-1.5 py-0.5 text-[11px] font-semibold tabular-nums">
+                            {lead.unreadCount} não lida{(lead.unreadCount ?? 0) > 1 ? 's' : ''}
                           </span>
                         )}
                         {lead.preferredDate && (
@@ -521,7 +524,7 @@ export function CrmPage({
                         onChange={(e) =>
                           handleMoveStage(lead.id, e.target.value as LeadStatus)
                         }
-                        className="min-h-[38px] rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-2.5 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 focus:border-blue-600 dark:focus:border-blue-500 focus:outline-none"
+                        className="min-h-[38px] rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-2.5 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 brand-focus"
                       >
                         {storeCfg.funnelStages.map((opt) => (
                           <option key={opt.status} value={opt.status}>
@@ -546,7 +549,7 @@ export function CrmPage({
                         type="button"
                         onClick={() => onOpenLeadInMessages(lead.id)}
                         aria-label={`Conversar com ${lead.clientName}`}
-                        className="min-h-[38px] min-w-[38px] flex items-center justify-center rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-blue-600 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/50"
+                        className="min-h-[38px] min-w-[38px] flex items-center justify-center rounded-xl brand-badge hover:brightness-95 dark:hover:brightness-110 transition-all"
                       >
                         <MessageSquare className="h-4 w-4" />
                       </button>
@@ -566,7 +569,7 @@ export function CrmPage({
       )}
 
       {viewMode === 'kanban' && pagination.totalPages > 1 && (
-        <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 pb-4">
+        <div className="rounded-2xl border border-slate-200/80 dark:border-slate-800 brand-card px-4 pb-4">
           <PaginationBar pagination={pagination} onPageChange={(p) => setPage(p)} />
         </div>
       )}

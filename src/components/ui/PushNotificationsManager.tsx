@@ -251,10 +251,10 @@ export function PushNotificationsManager({ onOpenProposals }: PushNotificationsM
           aria-modal="true"
           aria-labelledby="push-permission-title"
         >
-          <div className="w-full max-w-sm rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-2xl p-5 space-y-4">
+          <div className="w-full max-w-sm rounded-2xl border border-slate-200/80 dark:border-slate-800 brand-card shadow-2xl p-5 space-y-4">
             <div className="flex items-start gap-3">
-              <div className="h-10 w-10 rounded-xl bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800/70 flex items-center justify-center shrink-0">
-                <Bell className="h-5 w-5 text-blue-600 dark:text-blue-400" aria-hidden="true" />
+              <div className="h-10 w-10 rounded-xl brand-badge flex items-center justify-center shrink-0">
+                <Bell className="h-5 w-5" aria-hidden="true" />
               </div>
               <div className="min-w-0">
                 <h2
@@ -283,7 +283,7 @@ export function PushNotificationsManager({ onOpenProposals }: PushNotificationsM
                 type="button"
                 disabled={isRequesting}
                 onClick={handleEnableNotifications}
-                className="min-h-[42px] inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700 disabled:opacity-60 transition-colors"
+                className="min-h-[42px] inline-flex items-center justify-center gap-2 rounded-xl brand-btn px-4 py-2 text-sm font-semibold disabled:opacity-60 transition-all"
               >
                 <Bell className="h-4 w-4" aria-hidden="true" />
                 <span>Ativar avisos</span>
@@ -297,7 +297,7 @@ export function PushNotificationsManager({ onOpenProposals }: PushNotificationsM
         <div
           role="status"
           aria-live="polite"
-          className="fixed top-3 inset-x-3 z-[80] mx-auto max-w-md rounded-2xl border border-blue-200 dark:border-blue-800/80 bg-white/95 dark:bg-slate-900/95 backdrop-blur-xs shadow-lg px-3.5 py-3 flex items-start gap-3"
+          className="fixed top-3 inset-x-3 z-[80] mx-auto max-w-md rounded-2xl border brand-border brand-card shadow-lg px-3.5 py-3 flex items-start gap-3"
         >
           <button
             type="button"
@@ -308,8 +308,8 @@ export function PushNotificationsManager({ onOpenProposals }: PushNotificationsM
             }}
             className="flex-1 flex items-start gap-3 text-left min-w-0"
           >
-            <span className="h-9 w-9 rounded-xl bg-blue-50 dark:bg-blue-950/60 flex items-center justify-center shrink-0 mt-0.5">
-              <Bell className="h-4 w-4 text-blue-600 dark:text-blue-400" aria-hidden="true" />
+            <span className="h-9 w-9 rounded-xl brand-badge flex items-center justify-center shrink-0 mt-0.5">
+              <Bell className="h-4 w-4" aria-hidden="true" />
             </span>
             <span className="min-w-0">
               <span className="block text-sm font-semibold text-slate-900 dark:text-white truncate">
