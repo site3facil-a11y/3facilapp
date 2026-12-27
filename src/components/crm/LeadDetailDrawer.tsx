@@ -3,7 +3,9 @@ import {
   Calendar,
   CalendarClock,
   CheckCircle2,
+  ChevronDown,
   ExternalLink,
+  History,
   Loader2,
   Mail,
   MapPin,
@@ -63,6 +65,7 @@ export function LeadDetailDrawer({
   const [isSaving, setIsSaving] = useState(false);
   const [savedNotice, setSavedNotice] = useState<string | null>(null);
   const [error, setError] = useState<unknown>(null);
+  const [isHistoryExpanded, setIsHistoryExpanded] = useState(false);
 
   // Agendamento (Serviço / Visita)
   const [showReschedule, setShowReschedule] = useState(false);
@@ -85,6 +88,7 @@ export function LeadDetailDrawer({
     setSavedNotice(null);
     setShowReschedule(false);
     setScheduleWhatsAppUrl(null);
+    setIsHistoryExpanded(false);
 
     Promise.all([
       leadsApi.get(leadId),
@@ -237,6 +241,19 @@ export function LeadDetailDrawer({
 
   const leadValue = lead?.proposalValue ?? lead?.estimatedValue ?? lead?.value ?? lead?.itemPrice ?? lead?.item?.price;
 
+  const normalizeText = (value?: string | null) =>
+    (value ?? '').replace(/\s+/g, ' ').trim().toLowerCase();
+
+  const normalizedClientMessage = normalizeText(lead?.clientMessage);
+  const isClientMessageInHistory = Boolean(
+    normalizedClientMessage &&
+      messages.some((msg) => normalizeText(msg.content) === normalizedClientMessage)
+  );
+  const isSingleInitialContactOnly =
+    messages.length === 1 &&
+    isClientMessageInHistory &&
+    normalizeText(messages[0]?.content) === normalizedClientMessage;
+
   return (
     <div
       className="fixed inset-0 z-50 flex justify-end bg-slate-900/60 dark:bg-slate-950/80 backdrop-blur-xs"
@@ -319,7 +336,7 @@ export function LeadDetailDrawer({
                   )}
                 </div>
 
-                {lead.clientMessage && (
+                {lead.clientMessage && !isClientMessageInHistory && (
                   <p className="text-xs text-slate-700 dark:text-slate-300 bg-white dark:bg-slate-900/70 rounded-xl border border-slate-200/80 dark:border-slate-700/70 px-3 py-2 leading-relaxed">
                     "{lead.clientMessage}"
                   </p>
@@ -700,50 +717,95 @@ export function LeadDetailDrawer({
                 </div>
               </form>
 
-              {/* Histórico recente de mensagens */}
-              <section className="border-t border-slate-200 dark:border-slate-800 pt-5 space-y-3">
-                <div className="flex items-center justify-between">
-                  <h3 className="text-sm font-semibold text-slate-900 dark:text-white">
-                    Histórico de interações
-                  </h3>
-                  <span className="text-xs text-slate-500 dark:text-slate-400 tabular-nums">
-                    {messages.length} registro{messages.length === 1 ? '' : 's'}
+              {/* Histórico de interações (recolhido por padrão) */}
+              <section className="border-t border-slate-200 dark:border-slate-800 pt-4 space-y-3">
+                <button
+                  type="button"
+                  onClick={() => setIsHistoryExpanded((prev) => !prev)}
+                  aria-expanded={isHistoryExpanded}
+                  aria-controls="lead-history-list"
+                  className={
+                    isSingleInitialContactOnly && !isHistoryExpanded
+                      ? 'w-full min-h-[40px] flex items-center justify-between gap-2 rounded-lg px-1.5 py-2 text-xs text-slate-600 dark:text-slate-400 hover:bg-slate-100/70 dark:hover:bg-slate-800/60 transition-colors'
+                      : 'w-full min-h-[44px] flex items-center justify-between gap-2 rounded-xl border border-slate-200/80 dark:border-slate-800 brand-card-strong brand-hover-border px-3.5 py-2.5 text-left transition-colors'
+                  }
+                >
+                  <span className="inline-flex items-center gap-2 min-w-0">
+                    <History
+                      className={`h-4 w-4 shrink-0 ${
+                        isSingleInitialContactOnly && !isHistoryExpanded
+                          ? 'text-slate-400 dark:text-slate-500'
+                          : 'brand-text'
+                      }`}
+                    />
+                    <span
+                      className={`text-xs font-semibold truncate ${
+                        isSingleInitialContactOnly && !isHistoryExpanded
+                          ? 'text-slate-600 dark:text-slate-300'
+                          : 'text-slate-900 dark:text-white'
+                      }`}
+                    >
+                      Ver histórico
+                    </span>
                   </span>
-                </div>
 
-                {messages.length === 0 ? (
-                  <p className="text-xs text-slate-500 dark:text-slate-400">
-                    Nenhuma interação registrada neste lead ainda.
-                  </p>
-                ) : (
-                  <ul className="space-y-2.5">
-                    {messages.map((msg) => (
-                      <li
-                        key={msg.id}
-                        className={`rounded-xl border p-3 text-xs ${
-                          msg.channel === 'nota_interna'
-                            ? 'border-amber-200 dark:border-amber-800 bg-amber-50 dark:bg-amber-950/50 text-amber-950 dark:text-amber-100'
-                            : 'border-slate-200/80 dark:border-slate-800 brand-card-strong text-slate-800 dark:text-slate-200'
-                        }`}
-                      >
-                        <div className="flex items-center justify-between gap-2 text-[11px] text-slate-500 dark:text-slate-400 mb-1">
-                          <span className="font-medium">
-                            {msg.channel === 'nota_interna'
-                              ? 'Nota interna'
-                              : msg.channel === 'email'
-                                ? 'E-mail'
-                                : msg.channel === 'whatsapp_log'
-                                  ? 'WhatsApp'
-                                  : msg.isFromClient || msg.senderType === 'client'
-                                    ? lead.clientName
-                                    : 'Loja'}
-                          </span>
-                          <span className="tabular-nums">{formatDateTime(msg.createdAt)}</span>
-                        </div>
-                        <p className="whitespace-pre-wrap leading-relaxed">{msg.content}</p>
-                      </li>
-                    ))}
-                  </ul>
+                  <span className="inline-flex items-center gap-2 shrink-0">
+                    <span
+                      className={
+                        isSingleInitialContactOnly && !isHistoryExpanded
+                          ? 'text-[11px] font-medium text-slate-500 dark:text-slate-400 tabular-nums'
+                          : 'text-[11px] font-semibold px-2 py-0.5 rounded-md brand-badge tabular-nums'
+                      }
+                    >
+                      {messages.length} registro{messages.length === 1 ? '' : 's'}
+                    </span>
+                    <ChevronDown
+                      className={`h-4 w-4 shrink-0 transition-transform duration-200 ${
+                        isSingleInitialContactOnly && !isHistoryExpanded
+                          ? 'text-slate-400 dark:text-slate-500'
+                          : 'brand-text'
+                      } ${isHistoryExpanded ? 'rotate-180' : ''}`}
+                    />
+                  </span>
+                </button>
+
+                {isHistoryExpanded && (
+                  <div id="lead-history-list">
+                    {messages.length === 0 ? (
+                      <p className="text-xs text-slate-500 dark:text-slate-400 px-1">
+                        Nenhuma interação registrada neste lead ainda.
+                      </p>
+                    ) : (
+                      <ul className="space-y-2.5">
+                        {messages.map((msg) => (
+                          <li
+                            key={msg.id}
+                            className={`rounded-xl border p-3 text-xs ${
+                              msg.channel === 'nota_interna'
+                                ? 'border-amber-200 dark:border-amber-800 bg-amber-50 dark:bg-amber-950/50 text-amber-950 dark:text-amber-100'
+                                : 'border-slate-200/80 dark:border-slate-800 brand-card-strong text-slate-800 dark:text-slate-200'
+                            }`}
+                          >
+                            <div className="flex items-center justify-between gap-2 text-[11px] text-slate-500 dark:text-slate-400 mb-1">
+                              <span className="font-medium">
+                                {msg.channel === 'nota_interna'
+                                  ? 'Nota interna'
+                                  : msg.channel === 'email'
+                                    ? 'E-mail'
+                                    : msg.channel === 'whatsapp_log'
+                                      ? 'WhatsApp'
+                                      : msg.isFromClient || msg.senderType === 'client'
+                                        ? lead.clientName
+                                        : 'Loja'}
+                              </span>
+                              <span className="tabular-nums">{formatDateTime(msg.createdAt)}</span>
+                            </div>
+                            <p className="whitespace-pre-wrap leading-relaxed">{msg.content}</p>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
                 )}
               </section>
             </>
