@@ -29,3 +29,72 @@
 .pb-safe {
   padding-bottom: env(safe-area-inset-bottom, 0px);
 }
+
+:root {
+  --brand-primary: #2563eb;
+  --brand-on-primary: #ffffff;
+  --brand-strip-end: #5585f0;
+  --brand-text-light: #1d4ed8;
+  --brand-text-dark: #93c5fd;
+  --brand-card-bg-light: #f5f8fe;
+  --brand-card-bg-dark: #111c33;
+  --brand-card-bg-strong-light: #edf3fd;
+  --brand-card-bg-strong-dark: #14223f;
+  --brand-stage-bg-light: #f0f5fd;
+  --brand-stage-bg-dark: #12203a;
+  --brand-badge-bg-light: #e2ecfc;
+  --brand-badge-bg-dark: #16284d;
+
+  --brand-text: var(--brand-text-light);
+  --brand-card-bg: var(--brand-card-bg-light);
+  --brand-card-bg-strong: var(--brand-card-bg-strong-light);
+  --brand-stage-bg: var(--brand-stage-bg-light);
+  --brand-badge-bg: var(--brand-badge-bg-light);
+}
+
+.dark {
+  --brand-text: var(--brand-text-dark);
+  --brand-card-bg: var(--brand-card-bg-dark);
+  --brand-card-bg-strong: var(--brand-card-bg-strong-dark);
+  --brand-stage-bg: var(--brand-stage-bg-dark);
+  --brand-badge-bg: var(--brand-badge-bg-dark);
+}
+
+.brand-card {
+  background-color: var(--brand-card-bg);
+}
+
+.brand-card-strong {
+  background-color: var(--brand-card-bg-strong);
+}
+
+.brand-stage-tile {
+  background-color: var(--brand-stage-bg);
+}
+
+.brand-badge {
+  background-color: var(--brand-badge-bg);
+  color: var(--brand-text);
+}
+
+.brand-text {
+  color: var(--brand-text);
+}
+
+.group:hover .brand-group-hover-text {
+  color: var(--brand-text);
+}
+
+.brand-btn {
+  background-color: var(--brand-primary);
+  color: var(--brand-on-primary);
+}
+
+.brand-btn:hover {
+  filter: brightness(0.93);
+}
+
+.brand-strip {
+  background: linear-gradient(90deg, var(--brand-primary), var(--brand-strip-end));
+}
+

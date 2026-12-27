@@ -118,8 +118,10 @@ export function DashboardPage({
           <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white truncate">
             {effectiveStore?.name || 'Resumo da Loja'}
           </h1>
-          <div className="mt-1 flex flex-wrap items-center gap-2 text-sm text-slate-600 dark:text-slate-400">
-            <span>Modelo: {storeCfg.label}</span>
+          <div className="mt-1.5 flex flex-wrap items-center gap-2 text-sm text-slate-600 dark:text-slate-400">
+            <span className="inline-flex items-center rounded-md brand-badge px-2 py-0.5 text-xs font-semibold">
+              Modelo: {storeCfg.label}
+            </span>
             {effectiveStore && (
               <>
                 <span className="text-slate-300 dark:text-slate-700" aria-hidden="true">
@@ -147,9 +149,9 @@ export function DashboardPage({
           type="button"
           onClick={() => fetchDashboard(true)}
           disabled={isLoading}
-          className="min-h-[42px] inline-flex items-center gap-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-4 py-2 text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors whitespace-nowrap shrink-0 disabled:opacity-60"
+          className="min-h-[42px] inline-flex items-center gap-2 rounded-xl border border-slate-200/80 dark:border-slate-800 brand-card px-4 py-2 text-sm font-medium text-slate-700 dark:text-slate-200 hover:brightness-95 dark:hover:brightness-110 transition-all whitespace-nowrap shrink-0 disabled:opacity-60"
         >
-          <RefreshCw className={`h-4 w-4 ${isLoading ? 'animate-spin' : ''}`} />
+          <RefreshCw className={`h-4 w-4 brand-text ${isLoading ? 'animate-spin' : ''}`} />
           <span>Atualizar</span>
         </button>
       </div>
@@ -157,11 +159,13 @@ export function DashboardPage({
       {/* Link da Vitrine para o Cliente */}
       <section
         aria-label="Link público da vitrine"
-        className="rounded-2xl border border-blue-200/80 dark:border-blue-900/70 bg-white dark:bg-slate-900 p-4 sm:p-5"
+        className="overflow-hidden rounded-2xl border border-slate-200/80 dark:border-slate-800 brand-card-strong"
       >
+        <div className="h-1 w-full brand-strip" aria-hidden="true" />
+        <div className="p-4 sm:p-5">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div className="flex items-start gap-3 min-w-0">
-            <div className="h-10 w-10 rounded-xl bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800 flex items-center justify-center text-blue-600 dark:text-blue-400 shrink-0">
+            <div className="h-10 w-10 rounded-xl brand-badge flex items-center justify-center shrink-0">
               <Globe className="h-5 w-5" aria-hidden="true" />
             </div>
             <div className="min-w-0 flex-1">
@@ -169,7 +173,7 @@ export function DashboardPage({
                 Link do seu catálogo para clientes
               </p>
               {publicUrl ? (
-                <p className="mt-0.5 font-mono text-xs sm:text-sm text-blue-600 dark:text-blue-400 truncate">
+                <p className="mt-0.5 font-mono text-xs sm:text-sm brand-text truncate">
                   {publicUrl}
                 </p>
               ) : (
@@ -217,7 +221,7 @@ export function DashboardPage({
                   href={publicUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="min-h-[40px] inline-flex items-center gap-1.5 rounded-xl bg-blue-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-blue-700 transition-colors whitespace-nowrap"
+                  className="min-h-[40px] inline-flex items-center gap-1.5 rounded-xl brand-btn px-3.5 py-2 text-xs font-semibold transition-all whitespace-nowrap"
                 >
                   <span>Abrir site</span>
                   <ExternalLink className="h-3.5 w-3.5" />
@@ -227,13 +231,14 @@ export function DashboardPage({
               <button
                 type="button"
                 onClick={() => onNavigateTab('loja')}
-                className="min-h-[40px] inline-flex items-center gap-1.5 rounded-xl bg-blue-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-blue-700 transition-colors whitespace-nowrap"
+                className="min-h-[40px] inline-flex items-center gap-1.5 rounded-xl brand-btn px-3.5 py-2 text-xs font-semibold transition-all whitespace-nowrap"
               >
                 <Settings className="h-3.5 w-3.5" />
                 <span>Configurar Minha Loja</span>
               </button>
             )}
           </div>
+        </div>
         </div>
       </section>
 
@@ -246,7 +251,7 @@ export function DashboardPage({
             {[0, 1, 2].map((idx) => (
               <div
                 key={idx}
-                className="h-24 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 animate-pulse"
+                className="h-24 rounded-2xl border border-slate-200/80 dark:border-slate-800 brand-card p-4 animate-pulse"
               >
                 <div className="h-3 w-16 rounded bg-slate-200 dark:bg-slate-800" />
                 <div className="mt-3 h-7 w-12 rounded bg-slate-200 dark:bg-slate-800" />
@@ -257,7 +262,7 @@ export function DashboardPage({
             {[0, 1, 2, 3].map((idx) => (
               <div
                 key={idx}
-                className="h-28 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 animate-pulse"
+                className="h-28 rounded-2xl border border-slate-200/80 dark:border-slate-800 brand-card p-5 animate-pulse"
               >
                 <div className="h-3 w-24 rounded bg-slate-200 dark:bg-slate-800" />
                 <div className="mt-4 h-7 w-24 rounded bg-slate-200 dark:bg-slate-800" />
@@ -274,14 +279,17 @@ export function DashboardPage({
             <div className="flex items-center justify-between gap-4">
               <h2
                 id="section-anuncios-title"
-                className="font-display text-base font-semibold text-slate-900 dark:text-white"
+                className="font-display text-base font-semibold text-slate-900 dark:text-white inline-flex items-center gap-2"
               >
-                Anúncios ({storeCfg.catalogLabel})
+                <span className="h-7 w-7 rounded-lg brand-badge inline-flex items-center justify-center shrink-0" aria-hidden="true">
+                  <Package className="h-4 w-4" />
+                </span>
+                <span>Anúncios ({storeCfg.catalogLabel})</span>
               </h2>
               <button
                 type="button"
                 onClick={() => onNavigateTab('anuncios')}
-                className="min-h-[36px] inline-flex items-center gap-1 text-sm font-semibold text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 whitespace-nowrap shrink-0"
+                className="min-h-[36px] inline-flex items-center gap-1 text-sm font-semibold brand-text hover:opacity-80 transition-opacity whitespace-nowrap shrink-0"
               >
                 <span>Gerenciar catálogo</span>
                 <ArrowRight className="h-4 w-4" />
@@ -293,7 +301,7 @@ export function DashboardPage({
                 isMobileLayout ? 'grid-cols-3' : 'grid-cols-1 sm:grid-cols-3 gap-4'
               }`}
             >
-              <div className={`rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 ${isMobileLayout ? 'p-3.5' : 'p-5'}`}>
+              <div className={`rounded-2xl border border-slate-200/80 dark:border-slate-800 brand-card ${isMobileLayout ? 'p-3.5' : 'p-5'}`}>
                 <p className="text-xs font-medium text-slate-500 dark:text-slate-400">Total</p>
                 <p className="mt-1.5 font-mono text-xl sm:text-2xl font-semibold text-slate-900 dark:text-white tabular-nums">
                   {formatInteger(data.itemsStats?.total)}
@@ -303,7 +311,7 @@ export function DashboardPage({
                 )}
               </div>
 
-              <div className={`rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 ${isMobileLayout ? 'p-3.5' : 'p-5'}`}>
+              <div className={`rounded-2xl border border-slate-200/80 dark:border-slate-800 brand-card ${isMobileLayout ? 'p-3.5' : 'p-5'}`}>
                 <p className="text-xs font-medium text-slate-500 dark:text-slate-400">Ativos</p>
                 <p className="mt-1.5 font-mono text-xl sm:text-2xl font-semibold text-emerald-600 dark:text-emerald-400 tabular-nums">
                   {formatInteger(data.itemsStats?.active)}
@@ -313,9 +321,9 @@ export function DashboardPage({
                 )}
               </div>
 
-              <div className={`rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 ${isMobileLayout ? 'p-3.5' : 'p-5'}`}>
+              <div className={`rounded-2xl border border-slate-200/80 dark:border-slate-800 brand-card ${isMobileLayout ? 'p-3.5' : 'p-5'}`}>
                 <p className="text-xs font-medium text-slate-500 dark:text-slate-400">Destaques</p>
-                <p className="mt-1.5 font-mono text-xl sm:text-2xl font-semibold text-blue-600 dark:text-blue-400 tabular-nums">
+                <p className="mt-1.5 font-mono text-xl sm:text-2xl font-semibold brand-text tabular-nums">
                   {formatInteger(data.itemsStats?.featured)}
                 </p>
                 {!isMobileLayout && (
@@ -330,14 +338,17 @@ export function DashboardPage({
             <div className="flex items-center justify-between gap-4">
               <h2
                 id="section-crm-title"
-                className="font-display text-base font-semibold text-slate-900 dark:text-white"
+                className="font-display text-base font-semibold text-slate-900 dark:text-white inline-flex items-center gap-2"
               >
-                CRM e Mensagens
+                <span className="h-7 w-7 rounded-lg brand-badge inline-flex items-center justify-center shrink-0" aria-hidden="true">
+                  <MessageSquare className="h-4 w-4" />
+                </span>
+                <span>CRM e Mensagens</span>
               </h2>
               <button
                 type="button"
                 onClick={() => onNavigateTab('mensagens')}
-                className="min-h-[36px] inline-flex items-center gap-1 text-sm font-semibold text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 whitespace-nowrap shrink-0"
+                className="min-h-[36px] inline-flex items-center gap-1 text-sm font-semibold brand-text hover:opacity-80 transition-opacity whitespace-nowrap shrink-0"
               >
                 <span>Abrir mensagens</span>
                 <ArrowRight className="h-4 w-4" />
@@ -349,7 +360,7 @@ export function DashboardPage({
                 isMobileLayout ? '' : 'lg:grid-cols-4 gap-4'
               }`}
             >
-              <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-5">
+              <div className="rounded-2xl border border-slate-200/80 dark:border-slate-800 brand-card p-4 sm:p-5">
                 <p className="text-xs font-medium text-slate-500 dark:text-slate-400">Total de leads</p>
                 <p className="mt-2 font-mono text-2xl font-semibold text-slate-900 dark:text-white tabular-nums">
                   {formatInteger(data.crmStats?.total)}
@@ -357,7 +368,7 @@ export function DashboardPage({
                 <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">Contatos no funil</p>
               </div>
 
-              <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-5">
+              <div className="rounded-2xl border border-slate-200/80 dark:border-slate-800 brand-card p-4 sm:p-5">
                 <p className="text-xs font-medium text-slate-500 dark:text-slate-400">Valor em pipeline</p>
                 <p className="mt-2 font-mono text-xl sm:text-2xl font-semibold text-slate-900 dark:text-white tabular-nums truncate">
                   {formatCurrency(data.crmStats?.pipelineValue)}
@@ -365,7 +376,7 @@ export function DashboardPage({
                 <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">Volume estimado ativo</p>
               </div>
 
-              <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-5">
+              <div className="rounded-2xl border border-slate-200/80 dark:border-slate-800 brand-card p-4 sm:p-5">
                 <p className="text-xs font-medium text-slate-500 dark:text-slate-400">Leads não lidos</p>
                 <p className="mt-2 font-mono text-2xl font-semibold text-amber-600 dark:text-amber-400 tabular-nums">
                   {formatInteger(data.crmStats?.unreadLeads)}
@@ -373,9 +384,9 @@ export function DashboardPage({
                 <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">Aguardando atendimento</p>
               </div>
 
-              <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-5">
+              <div className="rounded-2xl border border-slate-200/80 dark:border-slate-800 brand-card p-4 sm:p-5">
                 <p className="text-xs font-medium text-slate-500 dark:text-slate-400">Mensagens não lidas</p>
-                <p className="mt-2 font-mono text-2xl font-semibold text-blue-600 dark:text-blue-400 tabular-nums">
+                <p className="mt-2 font-mono text-2xl font-semibold brand-text tabular-nums">
                   {formatInteger(data.crmStats?.unreadMessages)}
                 </p>
                 <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">Conversas pendentes</p>
@@ -384,7 +395,7 @@ export function DashboardPage({
 
             {/* Pipeline por estágio */}
             {data.crmStats?.byStatus && (
-              <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5">
+              <div className="rounded-2xl border border-slate-200/80 dark:border-slate-800 brand-card p-5">
                 <div className="flex items-center justify-between gap-4 mb-4">
                   <h3 className="text-sm font-semibold text-slate-900 dark:text-white">
                     Distribuição por estágio ({storeCfg.label})
@@ -392,7 +403,7 @@ export function DashboardPage({
                   <button
                     type="button"
                     onClick={() => onNavigateTab('crm')}
-                    className="text-xs font-semibold text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 whitespace-nowrap shrink-0"
+                    className="text-xs font-semibold brand-text hover:opacity-80 transition-opacity whitespace-nowrap shrink-0"
                   >
                     Ver funil
                   </button>
@@ -418,7 +429,7 @@ export function DashboardPage({
                         key={stage.status}
                         type="button"
                         onClick={() => onNavigateTab('crm')}
-                        className="text-left rounded-xl bg-slate-50 dark:bg-slate-800/60 px-3.5 py-3 border border-slate-100 dark:border-slate-800 hover:border-blue-500/40 transition-colors"
+                        className="text-left rounded-xl brand-stage-tile px-3.5 py-3 border border-slate-200/60 dark:border-slate-800 hover:brightness-95 dark:hover:brightness-110 transition-all"
                       >
                         <p className="text-xs text-slate-600 dark:text-slate-400 truncate">{stage.label}</p>
                         <p className="mt-1 font-mono text-lg font-semibold text-slate-900 dark:text-white tabular-nums">
@@ -435,15 +446,18 @@ export function DashboardPage({
           {/* Leads recentes — sem botões duplicados por linha */}
           <section
             aria-labelledby="section-recent-leads"
-            className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900"
+            className="rounded-2xl border border-slate-200/80 dark:border-slate-800 brand-card"
           >
-            <div className="flex items-center justify-between gap-4 px-5 py-4 border-b border-slate-200 dark:border-slate-800">
+            <div className="flex items-center justify-between gap-4 px-5 py-4 border-b border-slate-200/70 dark:border-slate-800">
               <div>
                 <h2
                   id="section-recent-leads"
-                  className="font-display text-base font-semibold text-slate-900 dark:text-white"
+                  className="font-display text-base font-semibold text-slate-900 dark:text-white inline-flex items-center gap-2"
                 >
-                  Leads recentes
+                  <span className="h-7 w-7 rounded-lg brand-badge inline-flex items-center justify-center shrink-0" aria-hidden="true">
+                    <Kanban className="h-4 w-4" />
+                  </span>
+                  <span>Leads recentes</span>
                 </h2>
                 <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                   Toque em um contato para ver os detalhes no CRM
@@ -452,7 +466,7 @@ export function DashboardPage({
               <button
                 type="button"
                 onClick={() => onNavigateTab('crm')}
-                className="min-h-[38px] inline-flex items-center gap-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 whitespace-nowrap shrink-0"
+                className="min-h-[38px] inline-flex items-center gap-1.5 rounded-xl border border-slate-200/80 dark:border-slate-700 brand-badge px-3 py-1.5 text-xs font-semibold hover:brightness-95 dark:hover:brightness-110 transition-all whitespace-nowrap shrink-0"
               >
                 <Kanban className="h-3.5 w-3.5" />
                 <span>Abrir CRM</span>
@@ -487,12 +501,12 @@ export function DashboardPage({
                         className="min-w-0 flex-1 text-left group"
                       >
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className="font-medium text-sm text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 truncate transition-colors">
+                          <span className="font-medium text-sm text-slate-900 dark:text-white brand-group-hover-text truncate transition-colors">
                             {lead.clientName}
                           </span>
                           {(lead.unreadCount ?? 0) > 0 && (
-                            <span className="text-xs font-semibold text-blue-600 dark:text-blue-400 tabular-nums">
-                              · {lead.unreadCount} não lida{(lead.unreadCount ?? 0) > 1 ? 's' : ''}
+                            <span className="inline-flex items-center rounded-md brand-badge px-1.5 py-0.5 text-[11px] font-semibold tabular-nums">
+                              {lead.unreadCount} não lida{(lead.unreadCount ?? 0) > 1 ? 's' : ''}
                             </span>
                           )}
                           {lead.preferredDate && (
@@ -543,7 +557,7 @@ export function DashboardPage({
                           onClick={() => onOpenLeadInMessages(lead.id)}
                           className="min-h-[38px] inline-flex items-center gap-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors whitespace-nowrap shrink-0"
                         >
-                          <MessageSquare className="h-3.5 w-3.5 text-blue-600 dark:text-blue-400" />
+                          <MessageSquare className="h-3.5 w-3.5 brand-text" />
                           <span>Responder</span>
                         </button>
                         <button

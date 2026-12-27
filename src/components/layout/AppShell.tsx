@@ -11,13 +11,14 @@ import {
   Store,
   Sun,
 } from 'lucide-react';
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { getStoreConfig } from '../../config/storeModels';
 import { useAuth } from '../../context/AuthContext';
 import { useViewport } from '../../context/ViewportContext';
 import { clearApiCache } from '../../services/api';
 import { getPublicStoreUrl } from '../../utils/formatters';
 import { dispatchPullRefresh } from '../../utils/pullRefresh';
+import { getStoreBrandTheme } from '../../utils/storeTheme';
 import { BrandMark } from '../ui/BrandMark';
 import { PWAInstallButton } from '../ui/PWAInstallButton';
 
@@ -34,6 +35,20 @@ export function AppShell({ activeTab, onSelectTab, children }: AppShellProps) {
   const { isMobileLayout, theme, toggleTheme } = useViewport();
   const storeCfg = getStoreConfig(store?.type);
   const publicStoreUrl = getPublicStoreUrl(store?.slug);
+  const brandTheme = useMemo(() => getStoreBrandTheme(store), [store]);
+
+  useEffect(() => {
+    const root = document.documentElement;
+    const keys = Object.keys(brandTheme.cssVars);
+    for (const key of keys) {
+      root.style.setProperty(key, brandTheme.cssVars[key]);
+    }
+    return () => {
+      for (const key of keys) {
+        root.style.removeProperty(key);
+      }
+    };
+  }, [brandTheme]);
 
   const [pullDistance, setPullDistance] = useState(0);
   const [isRefreshing, setIsRefreshing] = useState(false);
@@ -192,7 +207,7 @@ export function AppShell({ activeTab, onSelectTab, children }: AppShellProps) {
                   onClick={() => onSelectTab(item.id)}
                   className={`w-full min-h-[44px] flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors whitespace-nowrap ${
                     isActive
-                      ? 'bg-blue-50 dark:bg-blue-950/70 text-blue-700 dark:text-blue-300'
+                      ? 'brand-badge font-semibold'
                       : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white'
                   }`}
                 >
@@ -200,14 +215,14 @@ export function AppShell({ activeTab, onSelectTab, children }: AppShellProps) {
                     <Icon
                       className={`h-4 w-4 shrink-0 ${
                         isActive
-                          ? 'text-blue-600 dark:text-blue-400'
+                          ? 'brand-text'
                           : 'text-slate-400 dark:text-slate-500'
                       }`}
                     />
                     <span>{item.label}</span>
                   </span>
                   {item.badge !== undefined && (
-                    <span className="ml-2 inline-flex min-w-[22px] items-center justify-center rounded-md bg-blue-600 px-1.5 py-0.5 text-[11px] font-semibold text-white tabular-nums">
+                    <span className="ml-2 inline-flex min-w-[22px] items-center justify-center rounded-md brand-btn px-1.5 py-0.5 text-[11px] font-semibold tabular-nums">
                       {item.badge > 99 ? '99+' : item.badge}
                     </span>
                   )}
@@ -272,7 +287,7 @@ export function AppShell({ activeTab, onSelectTab, children }: AppShellProps) {
                 rel="noopener noreferrer"
                 aria-label="Abrir vitrine pública"
                 title="Abrir site da loja"
-                className="min-h-[40px] min-w-[40px] flex items-center justify-center rounded-lg text-blue-600 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/50 transition-colors shrink-0"
+                className="min-h-[40px] min-w-[40px] flex items-center justify-center rounded-lg brand-text hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors shrink-0"
               >
                 <ExternalLink className="h-4 w-4" />
               </a>
@@ -359,19 +374,25 @@ export function AppShell({ activeTab, onSelectTab, children }: AppShellProps) {
                   onClick={() => onSelectTab(item.id)}
                   className={`relative flex flex-col items-center justify-center gap-0.5 min-h-[44px] transition-colors ${
                     isActive
-                      ? 'text-blue-600 dark:text-blue-400'
+                      ? 'brand-text font-semibold'
                       : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
                   }`}
                 >
+                  {isActive && (
+                    <span
+                      className="absolute top-0 h-0.5 w-8 rounded-full brand-strip"
+                      aria-hidden="true"
+                    />
+                  )}
                   <div className="relative">
                     <Icon className="h-5 w-5" />
                     {item.badge !== undefined && (
-                      <span className="absolute -top-1.5 -right-2.5 inline-flex min-w-[16px] h-4 items-center justify-center rounded-full bg-blue-600 px-1 text-[10px] font-semibold text-white tabular-nums">
+                      <span className="absolute -top-1.5 -right-2.5 inline-flex min-w-[16px] h-4 items-center justify-center rounded-full brand-btn px-1 text-[10px] font-semibold tabular-nums">
                         {item.badge > 99 ? '99+' : item.badge}
                       </span>
                     )}
                   </div>
-                  <span className="text-[10px] font-medium leading-none tracking-tight whitespace-nowrap">
+                  <span className={`text-[10px] leading-none tracking-tight whitespace-nowrap ${isActive ? 'font-semibold' : 'font-medium'}`}>
                     {item.shortLabel}
                   </span>
                 </button>
