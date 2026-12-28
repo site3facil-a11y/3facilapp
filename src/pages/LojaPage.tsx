@@ -13,6 +13,7 @@ import {
   Store,
 } from 'lucide-react';
 import React, { useEffect, useRef, useState } from 'react';
+import { NotificationSettingsCard } from '../components/loja/NotificationSettingsCard';
 import { ErrorBanner } from '../components/ui/ErrorBanner';
 import { getStoreConfig } from '../config/storeModels';
 import { useAuth } from '../context/AuthContext';
@@ -580,6 +581,9 @@ export function LojaPage() {
           </div>
         </section>
       </form>
+
+      {/* Notificações no Celular & Bateria */}
+      <NotificationSettingsCard />
 
       {/* Segurança da Conta */}
       <section className="rounded-2xl border border-slate-200/80 dark:border-slate-800 brand-card p-5 space-y-3">

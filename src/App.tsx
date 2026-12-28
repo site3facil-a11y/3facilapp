@@ -66,22 +66,6 @@ function MerchantAppContent() {
     };
   }, []);
 
-  if (isBootstrapping) {
-    return (
-      <div className="min-h-full bg-slate-50 dark:bg-slate-950 flex flex-col items-center justify-center gap-3 px-4 py-16">
-        <BrandMark size="lg" />
-        <div className="flex items-center gap-2 text-sm text-slate-600 dark:text-slate-300">
-          <Loader2 className="h-4 w-4 animate-spin brand-text" />
-          <span>Validando sessão da loja...</span>
-        </div>
-      </div>
-    );
-  }
-
-  if (!token || !user) {
-    return <LoginPage />;
-  }
-
   function openLeadInCrm(leadId: string) {
     setPendingCrmLeadId(leadId);
     setActiveTab('crm');
@@ -101,37 +85,49 @@ function MerchantAppContent() {
 
   return (
     <>
-      <AppShell activeTab={activeTab} onSelectTab={setActiveTab}>
-        <Suspense fallback={<PageLoader />}>
-          {activeTab === 'dashboard' && (
-            <DashboardPage
-              onNavigateTab={setActiveTab}
-              onOpenLeadInCrm={openLeadInCrm}
-              onOpenLeadInMessages={openLeadInMessages}
-            />
-          )}
+      {isBootstrapping ? (
+        <div className="min-h-full bg-slate-50 dark:bg-slate-950 flex flex-col items-center justify-center gap-3 px-4 py-16">
+          <BrandMark size="lg" />
+          <div className="flex items-center gap-2 text-sm text-slate-600 dark:text-slate-300">
+            <Loader2 className="h-4 w-4 animate-spin brand-text" />
+            <span>Validando sessão da loja...</span>
+          </div>
+        </div>
+      ) : !token || !user ? (
+        <LoginPage />
+      ) : (
+        <AppShell activeTab={activeTab} onSelectTab={setActiveTab}>
+          <Suspense fallback={<PageLoader />}>
+            {activeTab === 'dashboard' && (
+              <DashboardPage
+                onNavigateTab={setActiveTab}
+                onOpenLeadInCrm={openLeadInCrm}
+                onOpenLeadInMessages={openLeadInMessages}
+              />
+            )}
 
-          {activeTab === 'mensagens' && (
-            <MensagensPage
-              initialLeadId={pendingMessagesLeadId}
-              onConsumeInitialLead={() => setPendingMessagesLeadId(null)}
-              onOpenLeadInCrm={openLeadInCrm}
-            />
-          )}
+            {activeTab === 'mensagens' && (
+              <MensagensPage
+                initialLeadId={pendingMessagesLeadId}
+                onConsumeInitialLead={() => setPendingMessagesLeadId(null)}
+                onOpenLeadInCrm={openLeadInCrm}
+              />
+            )}
 
-          {activeTab === 'crm' && (
-            <CrmPage
-              initialLeadId={pendingCrmLeadId}
-              onConsumeInitialLead={() => setPendingCrmLeadId(null)}
-              onOpenLeadInMessages={openLeadInMessages}
-            />
-          )}
+            {activeTab === 'crm' && (
+              <CrmPage
+                initialLeadId={pendingCrmLeadId}
+                onConsumeInitialLead={() => setPendingCrmLeadId(null)}
+                onOpenLeadInMessages={openLeadInMessages}
+              />
+            )}
 
-          {activeTab === 'anuncios' && <AnunciosPage />}
+            {activeTab === 'anuncios' && <AnunciosPage />}
 
-          {activeTab === 'loja' && <LojaPage />}
-        </Suspense>
-      </AppShell>
+            {activeTab === 'loja' && <LojaPage />}
+          </Suspense>
+        </AppShell>
+      )}
       <PushNotificationsManager onOpenProposals={openProposals} />
     </>
   );

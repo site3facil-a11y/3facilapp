@@ -11,9 +11,17 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useAuth } from '../../context/AuthContext';
 import { notificationsApi, setStoredPushToken } from '../../services/api';
 import { useBackHandler } from '../../utils/androidBackStack';
+import {
+  ensureLeadsNotificationChannel,
+  markPromptHandled,
+  NOTIFICATION_STATUS_EVENT,
+  readNotificationsEnabledPref,
+  readPromptHandled,
+  requestLeadsNotificationPermission,
+  shouldShowInitialPermissionPrompt,
+  type NotificationStatusEventDetail,
+} from '../../utils/notificationSetup';
 
-const PROMPT_HANDLED_STORAGE_KEY = '3facil_push_prompt_handled';
-const ANDROID_CHANNEL_ID = 'leads_novos';
 const BANNER_AUTO_HIDE_MS = 6000;
 
 interface ForegroundBanner {
@@ -25,22 +33,6 @@ interface ForegroundBanner {
 
 interface PushNotificationsManagerProps {
   onOpenProposals: (leadId?: string | null) => void;
-}
-
-function readPromptHandled(): boolean {
-  try {
-    return localStorage.getItem(PROMPT_HANDLED_STORAGE_KEY) === 'true';
-  } catch {
-    return false;
-  }
-}
-
-function markPromptHandled(): void {
-  try {
-    localStorage.setItem(PROMPT_HANDLED_STORAGE_KEY, 'true');
-  } catch {
-    // ignore storage errors
-  }
 }
 
 function extractLeadId(data: unknown): string | null {
@@ -71,20 +63,6 @@ async function getAppVersionSafe(): Promise<string | undefined> {
   }
 }
 
-async function ensureAndroidChannel(): Promise<void> {
-  try {
-    await PushNotifications.createChannel({
-      id: ANDROID_CHANNEL_ID,
-      name: 'Novas propostas',
-      description: 'Avisos quando chegar uma proposta nova na sua loja.',
-      importance: 4,
-      visibility: 1,
-    });
-  } catch {
-    // Ignore on platforms/versions where channels are unavailable.
-  }
-}
-
 export function PushNotificationsManager({ onOpenProposals }: PushNotificationsManagerProps) {
   const { user, token } = useAuth();
   const [showPermissionPrompt, setShowPermissionPrompt] = useState(false);
@@ -95,9 +73,13 @@ export function PushNotificationsManager({ onOpenProposals }: PushNotificationsM
   onOpenProposalsRef.current = onOpenProposals;
 
   const lastSentKeyRef = useRef<string | null>(null);
+  const pendingTokenRef = useRef<string | null>(null);
+  const pendingActionLeadIdRef = useRef<string | null | undefined>(undefined);
   const bannerTimerRef = useRef<number | null>(null);
   const userIdRef = useRef<string | null>(user?.id ?? null);
   userIdRef.current = user?.id ?? null;
+  const authTokenRef = useRef<string | null>(token ?? null);
+  authTokenRef.current = token ?? null;
 
   const dismissPrompt = useCallback(() => {
     markPromptHandled();
@@ -115,9 +97,20 @@ export function PushNotificationsManager({ onOpenProposals }: PushNotificationsM
   }, []);
 
   const syncTokenWithServer = useCallback(async (deviceToken: string) => {
+    if (!readNotificationsEnabledPref()) {
+      pendingTokenRef.current = null;
+      return;
+    }
+
     const cleanToken = deviceToken.trim();
     const uid = userIdRef.current;
-    if (!cleanToken || !uid) return;
+    const authToken = authTokenRef.current;
+    if (!cleanToken) return;
+
+    if (!uid || !authToken) {
+      pendingTokenRef.current = cleanToken;
+      return;
+    }
 
     const dedupeKey = `${uid}::${cleanToken}`;
     if (lastSentKeyRef.current === dedupeKey) return;
@@ -131,20 +124,41 @@ export function PushNotificationsManager({ onOpenProposals }: PushNotificationsM
       });
       setStoredPushToken(cleanToken);
       lastSentKeyRef.current = dedupeKey;
+      pendingTokenRef.current = null;
     } catch {
       // Fail silently if the backend route is unavailable or offline;
       // the next app open will retry automatically.
     }
   }, []);
 
+  // Reage imediatamente quando o lojista ativa/desativa notificações nas configurações da loja.
   useEffect(() => {
-    if (!token || !user || !Capacitor.isNativePlatform()) return;
+    const handleStatusChange = (event: Event) => {
+      const detail = (event as CustomEvent<NotificationStatusEventDetail>).detail;
+      if (!detail) return;
+      if (!detail.enabledPref) {
+        lastSentKeyRef.current = null;
+        pendingTokenRef.current = null;
+        dismissBanner();
+      }
+    };
+
+    window.addEventListener(NOTIFICATION_STATUS_EVENT, handleStatusChange);
+    return () => {
+      window.removeEventListener(NOTIFICATION_STATUS_EVENT, handleStatusChange);
+    };
+  }, [dismissBanner]);
+
+  // Setup inicial executado na abertura do aplicativo, mesmo ANTES do login:
+  // garante o canal leads_novos e pede permissão na primeira abertura.
+  useEffect(() => {
+    if (!Capacitor.isNativePlatform()) return;
 
     let active = true;
     const handles: PluginListenerHandle[] = [];
 
     const setup = async () => {
-      await ensureAndroidChannel();
+      await ensureLeadsNotificationChannel();
       if (!active) return;
 
       const regHandle = await PushNotifications.addListener('registration', (t: Token) => {
@@ -161,7 +175,7 @@ export function PushNotificationsManager({ onOpenProposals }: PushNotificationsM
       const receivedHandle = await PushNotifications.addListener(
         'pushNotificationReceived',
         (notification: PushNotificationSchema) => {
-          if (!active) return;
+          if (!active || !readNotificationsEnabledPref()) return;
           const title = notification.title?.trim() || 'Nova proposta recebida';
           const body = notification.body?.trim() || 'Toque para abrir a tela de propostas.';
           const leadId = extractLeadId(notification.data);
@@ -190,7 +204,11 @@ export function PushNotificationsManager({ onOpenProposals }: PushNotificationsM
         (action: ActionPerformed) => {
           if (!active) return;
           const leadId = extractLeadId(action.notification?.data);
-          onOpenProposalsRef.current(leadId);
+          if (userIdRef.current && authTokenRef.current) {
+            onOpenProposalsRef.current(leadId);
+          } else {
+            pendingActionLeadIdRef.current = leadId;
+          }
         }
       );
       handles.push(actionHandle);
@@ -199,11 +217,11 @@ export function PushNotificationsManager({ onOpenProposals }: PushNotificationsM
         const perm = await PushNotifications.checkPermissions();
         if (!active) return;
 
-        if (perm.receive === 'granted') {
+        const enabledPref = readNotificationsEnabledPref();
+        if (perm.receive === 'granted' && enabledPref) {
           await PushNotifications.register();
         } else if (
-          (perm.receive === 'prompt' || perm.receive === 'prompt-with-rationale') &&
-          !readPromptHandled()
+          shouldShowInitialPermissionPrompt(perm.receive, readPromptHandled(), enabledPref)
         ) {
           setShowPermissionPrompt(true);
         }
@@ -224,20 +242,43 @@ export function PushNotificationsManager({ onOpenProposals }: PushNotificationsM
         void h.remove();
       }
     };
+  }, [syncTokenWithServer]);
+
+  // Assim que o lojista fizer login, sincroniza eventual token recebido antes do login
+  // e garante o registro quando a permissão já estiver concedida e o aviso estiver ativado.
+  useEffect(() => {
+    if (!token || !user || !Capacitor.isNativePlatform()) return;
+
+    if (pendingActionLeadIdRef.current !== undefined) {
+      const leadId = pendingActionLeadIdRef.current;
+      pendingActionLeadIdRef.current = undefined;
+      onOpenProposalsRef.current(leadId);
+    }
+
+    if (!readNotificationsEnabledPref()) return;
+
+    if (pendingTokenRef.current) {
+      void syncTokenWithServer(pendingTokenRef.current);
+    }
+
+    void (async () => {
+      try {
+        const perm = await PushNotifications.checkPermissions();
+        if (perm.receive === 'granted' && readNotificationsEnabledPref()) {
+          await PushNotifications.register();
+        }
+      } catch {
+        // Silent failure.
+      }
+    })();
   }, [token, user?.id, syncTokenWithServer]);
 
   async function handleEnableNotifications() {
     setIsRequesting(true);
-    markPromptHandled();
     try {
-      const result = await PushNotifications.requestPermissions();
-      setShowPermissionPrompt(false);
-      if (result.receive === 'granted') {
-        await PushNotifications.register();
-      }
-    } catch {
-      setShowPermissionPrompt(false);
+      await requestLeadsNotificationPermission();
     } finally {
+      setShowPermissionPrompt(false);
       setIsRequesting(false);
     }
   }
