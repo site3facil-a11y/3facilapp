@@ -1,3 +1,5 @@
+import { Browser } from '@capacitor/browser';
+import { Capacitor } from '@capacitor/core';
 import { Download } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useBackHandler } from '../../utils/androidBackStack';
@@ -21,6 +23,19 @@ export function AppUpdateNotice() {
       active = false;
     };
   }, []);
+
+  async function handleUpdate() {
+    if (!updateInfo) return;
+    try {
+      if (Capacitor.isNativePlatform()) {
+        await Browser.open({ url: updateInfo.downloadUrl });
+      } else {
+        window.open(updateInfo.downloadUrl, '_blank');
+      }
+    } catch {
+      window.open(updateInfo.downloadUrl, '_blank');
+    }
+  }
 
   if (!isVisible || !updateInfo) return null;
 
@@ -64,15 +79,14 @@ export function AppUpdateNotice() {
           >
             Agora não
           </button>
-          <a
-            href={updateInfo.downloadUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="min-h-[42px] inline-flex items-center justify-center gap-2 rounded-xl brand-btn px-4 py-2 text-sm font-semibold transition-all"
+          <button
+            type="button"
+            onClick={handleUpdate}
+            className="min-h-[42px] inline-flex items-center justify-center gap-2 rounded-xl brand-btn px-4 py-2 text-sm font-semibold transition-all cursor-pointer"
           >
             <Download className="h-4 w-4" aria-hidden="true" />
             <span>Atualizar</span>
-          </a>
+          </button>
         </div>
       </div>
     </div>
