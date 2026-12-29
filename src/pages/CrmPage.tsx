@@ -27,12 +27,16 @@ import { usePullRefreshListener } from '../utils/pullRefresh';
 interface CrmPageProps {
   initialLeadId?: string | null;
   onConsumeInitialLead?: () => void;
+  initialStatus?: LeadStatus | '' | null;
+  onConsumeInitialStatus?: () => void;
   onOpenLeadInMessages: (leadId: string) => void;
 }
 
 export function CrmPage({
   initialLeadId,
   onConsumeInitialLead,
+  initialStatus,
+  onConsumeInitialStatus,
   onOpenLeadInMessages,
 }: CrmPageProps) {
   const { store, refreshStoreOverview } = useAuth();
@@ -49,7 +53,7 @@ export function CrmPage({
     totalPages: 1,
   });
   const [page, setPage] = useState(1);
-  const [statusFilter, setStatusFilter] = useState<string>('');
+  const [statusFilter, setStatusFilter] = useState<string>(initialStatus ?? '');
   const [searchInput, setSearchInput] = useState('');
   const [query, setQuery] = useState('');
 
@@ -107,6 +111,14 @@ export function CrmPage({
       onConsumeInitialLead?.();
     }
   }, [initialLeadId, onConsumeInitialLead]);
+
+  useEffect(() => {
+    if (initialStatus !== undefined && initialStatus !== null) {
+      setPage(1);
+      setStatusFilter(initialStatus);
+      onConsumeInitialStatus?.();
+    }
+  }, [initialStatus, onConsumeInitialStatus]);
 
   async function handleMoveStage(leadId: string, nextStatus: LeadStatus) {
     setUpdatingLeadId(leadId);

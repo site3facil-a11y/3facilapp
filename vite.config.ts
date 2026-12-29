@@ -14,6 +14,7 @@ export default defineConfig(() => {
         registerType: 'autoUpdate',
         includeAssets: [
           'brand-icon.png',
+          'atendente-virtual-3facil.png',
           'icon.svg',
           'apple-touch-icon.png',
           'pwa-192x192.png',

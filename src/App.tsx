@@ -10,6 +10,7 @@ import { PushNotificationsManager } from './components/ui/PushNotificationsManag
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { ViewportProvider, useViewport } from './context/ViewportContext';
 import { LoginPage } from './pages/LoginPage';
+import type { LeadStatus } from './types/api';
 import { runTopBackHandler } from './utils/androidBackStack';
 
 const DashboardPage = lazy(() =>
@@ -37,6 +38,7 @@ function MerchantAppContent() {
   const { token, user, isBootstrapping } = useAuth();
   const [activeTab, setActiveTab] = useState<AppTab>('dashboard');
   const [pendingCrmLeadId, setPendingCrmLeadId] = useState<string | null>(null);
+  const [pendingCrmStatus, setPendingCrmStatus] = useState<LeadStatus | '' | null>(null);
   const [pendingMessagesLeadId, setPendingMessagesLeadId] = useState<string | null>(null);
   const activeTabRef = useRef<AppTab>(activeTab);
   activeTabRef.current = activeTab;
@@ -67,7 +69,14 @@ function MerchantAppContent() {
   }, []);
 
   function openLeadInCrm(leadId: string) {
+    setPendingCrmStatus(null);
     setPendingCrmLeadId(leadId);
+    setActiveTab('crm');
+  }
+
+  function openCrmAtStage(stage: LeadStatus | '') {
+    setPendingCrmLeadId(null);
+    setPendingCrmStatus(stage);
     setActiveTab('crm');
   }
 
@@ -77,6 +86,7 @@ function MerchantAppContent() {
   }
 
   function openProposals(leadId?: string | null) {
+    setPendingCrmStatus(null);
     if (leadId) {
       setPendingCrmLeadId(leadId);
     }
@@ -101,6 +111,7 @@ function MerchantAppContent() {
             {activeTab === 'dashboard' && (
               <DashboardPage
                 onNavigateTab={setActiveTab}
+                onOpenCrmStage={openCrmAtStage}
                 onOpenLeadInCrm={openLeadInCrm}
                 onOpenLeadInMessages={openLeadInMessages}
               />
@@ -118,6 +129,8 @@ function MerchantAppContent() {
               <CrmPage
                 initialLeadId={pendingCrmLeadId}
                 onConsumeInitialLead={() => setPendingCrmLeadId(null)}
+                initialStatus={pendingCrmStatus}
+                onConsumeInitialStatus={() => setPendingCrmStatus(null)}
                 onOpenLeadInMessages={openLeadInMessages}
               />
             )}

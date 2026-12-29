@@ -14,7 +14,8 @@ import {
   Share2,
   Settings,
 } from 'lucide-react';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { AssistantStrip } from '../components/dashboard/AssistantStrip';
 import type { AppTab } from '../components/layout/AppShell';
 import { ErrorBanner } from '../components/ui/ErrorBanner';
 import {
@@ -24,8 +25,9 @@ import {
 } from '../config/storeModels';
 import { useAuth } from '../context/AuthContext';
 import { useViewport } from '../context/ViewportContext';
-import { dashboardApi } from '../services/api';
-import type { DashboardResponse } from '../types/api';
+import { clearApiCache, dashboardApi, leadsApi } from '../services/api';
+import type { DashboardResponse, Lead, LeadStatus } from '../types/api';
+import { buildAssistantSummary } from '../utils/assistantSummary';
 import {
   formatCurrency,
   formatInteger,
@@ -37,18 +39,21 @@ import { usePullRefreshListener } from '../utils/pullRefresh';
 
 interface DashboardPageProps {
   onNavigateTab: (tab: AppTab) => void;
+  onOpenCrmStage: (stage: LeadStatus | '') => void;
   onOpenLeadInCrm: (leadId: string) => void;
   onOpenLeadInMessages: (leadId: string) => void;
 }
 
 export function DashboardPage({
   onNavigateTab,
+  onOpenCrmStage,
   onOpenLeadInCrm,
   onOpenLeadInMessages,
 }: DashboardPageProps) {
-  const { store, dashboardData, setDashboardData, mergeStore, setUnreadMessages } = useAuth();
+  const { user, store, dashboardData, setDashboardData, mergeStore, setUnreadMessages } = useAuth();
   const { isMobileLayout } = useViewport();
   const [data, setData] = useState<DashboardResponse | null>(() => dashboardData);
+  const [crmLeads, setCrmLeads] = useState<Lead[]>([]);
   const [isLoading, setIsLoading] = useState<boolean>(() => !dashboardData);
   const [error, setError] = useState<unknown>(null);
   const [copiedUrl, setCopiedUrl] = useState(false);
@@ -60,16 +65,41 @@ export function DashboardPage({
     }
   }, [dashboardData]);
 
+  const fetchCrmLeadsForAssistant = useCallback(async () => {
+    try {
+      const leadsRes = await leadsApi.list({ page: 1, limit: 50, status: '' });
+      setCrmLeads(leadsRes.items);
+    } catch {
+      // Fallback silencioso para recentLeads do dashboard caso /api/leads falhe
+    }
+  }, []);
+
   const fetchDashboard = useCallback(
     async (force = false) => {
       setIsLoading(true);
       setError(null);
+      if (force) {
+        clearApiCache();
+      }
       try {
-        const res = await dashboardApi.get(force);
-        setData(res);
-        setDashboardData(res);
-        if (res.store) mergeStore(res.store);
-        if (res.crmStats) setUnreadMessages(res.crmStats.unreadMessages ?? 0);
+        const [dashResult, leadsResult] = await Promise.allSettled([
+          dashboardApi.get(force),
+          leadsApi.list({ page: 1, limit: 50, status: '' }),
+        ]);
+
+        if (dashResult.status === 'fulfilled') {
+          const res = dashResult.value;
+          setData(res);
+          setDashboardData(res);
+          if (res.store) mergeStore(res.store);
+          if (res.crmStats) setUnreadMessages(res.crmStats.unreadMessages ?? 0);
+        } else {
+          setError(dashResult.reason);
+        }
+
+        if (leadsResult.status === 'fulfilled') {
+          setCrmLeads(leadsResult.value.items);
+        }
       } catch (err) {
         setError(err);
       } finally {
@@ -82,8 +112,10 @@ export function DashboardPage({
   useEffect(() => {
     if (!dashboardData) {
       fetchDashboard(false);
+    } else {
+      void fetchCrmLeadsForAssistant();
     }
-  }, [dashboardData, fetchDashboard]);
+  }, [dashboardData, fetchDashboard, fetchCrmLeadsForAssistant]);
 
   usePullRefreshListener(() => {
     fetchDashboard(true);
@@ -92,6 +124,16 @@ export function DashboardPage({
   const effectiveStore = store || data?.store;
   const storeCfg = getStoreConfig(effectiveStore?.type);
   const publicUrl = getPublicStoreUrl(effectiveStore?.slug || data?.store?.slug);
+
+  const assistantSummary = useMemo(
+    () =>
+      buildAssistantSummary({
+        storeType: effectiveStore?.type,
+        crmStats: data?.crmStats,
+        leads: crmLeads.length > 0 ? crmLeads : data?.recentLeads,
+      }),
+    [effectiveStore?.type, data?.crmStats, data?.recentLeads, crmLeads]
+  );
 
   async function handleCopyPublicUrl() {
     if (!publicUrl) return;
@@ -155,6 +197,16 @@ export function DashboardPage({
           <span>Atualizar</span>
         </button>
       </div>
+
+      {/* Assistente do Lojista */}
+      <AssistantStrip
+        storeId={effectiveStore?.id || user?.storeId || null}
+        storeName={effectiveStore?.name}
+        summary={assistantSummary}
+        isLoading={isLoading}
+        hasData={Boolean(data)}
+        onOpenCrmStage={onOpenCrmStage}
+      />
 
       {/* Link da Vitrine para o Cliente */}
       <section

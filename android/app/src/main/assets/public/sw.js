@@ -87,7 +87,7 @@ define(['./workbox-afac4cd2'], (function (workbox) { 'use strict';
     "revision": "61ce2a45ac5a5c6d1c54133d9aee6846"
   }, {
     "url": "index.html",
-    "revision": "ee8f95cc362b3d02a1f4433b5ff37427"
+    "revision": "720c4f71fc8e5bb19ee4e33c3590d386"
   }, {
     "url": "icon.svg",
     "revision": "ebc90685d173180910b7a88caada6958"
@@ -95,68 +95,74 @@ define(['./workbox-afac4cd2'], (function (workbox) { 'use strict';
     "url": "brand-icon.png",
     "revision": "0164adc13cc92ba0c2c048be01b52676"
   }, {
+    "url": "atendente-virtual-3facil.png",
+    "revision": "8a538c7be25c987b12faea26cd9786f7"
+  }, {
     "url": "apple-touch-icon.png",
     "revision": "8e53f06bda677c17333e57f818e63fc8"
   }, {
     "url": "assets/workbox-window.prod.es5-Bd17z0YL.js",
     "revision": null
   }, {
-    "url": "assets/web-oWLS7g4w.js",
+    "url": "assets/web-CzT8smZM.js",
     "revision": null
   }, {
-    "url": "assets/web-BsU07cjW.js",
+    "url": "assets/web-CCgiQOZ3.js",
     "revision": null
   }, {
-    "url": "assets/web-B9_V3LWM.js",
+    "url": "assets/web-3ymJwPVR.js",
     "revision": null
   }, {
-    "url": "assets/share-2-CgINQb-q.js",
+    "url": "assets/share-2-DZY3e4F0.js",
     "revision": null
   }, {
-    "url": "assets/phone-DQMKB-vV.js",
+    "url": "assets/refresh-cw-BA3qi_sN.js",
     "revision": null
   }, {
-    "url": "assets/index-C1BqJUb2.css",
+    "url": "assets/phone-D0M8X8n6.js",
     "revision": null
   }, {
-    "url": "assets/index--8lRzhWa.js",
+    "url": "assets/index-Dw7X2gIz.js",
     "revision": null
   }, {
-    "url": "assets/imageCompressor-WncNslUR.js",
+    "url": "assets/index-BapzbPBr.css",
     "revision": null
   }, {
-    "url": "assets/globe-B1ykhyxY.js",
+    "url": "assets/imageCompressor-B6QWgO6w.js",
     "revision": null
   }, {
-    "url": "assets/chevron-right-6d6wtn3u.js",
+    "url": "assets/chevron-right-B-XE2NZt.js",
     "revision": null
   }, {
-    "url": "assets/arrow-right-DTMQXrq8.js",
+    "url": "assets/arrow-right-BvPR4fWn.js",
     "revision": null
   }, {
-    "url": "assets/PaginationBar-30wEGUeZ.js",
+    "url": "assets/PaginationBar-BF4ZPGeK.js",
     "revision": null
   }, {
-    "url": "assets/MensagensPage-J1VTCiSS.js",
+    "url": "assets/MensagensPage-CDx32Zcu.js",
     "revision": null
   }, {
-    "url": "assets/LojaPage-WETdq1uN.js",
+    "url": "assets/LojaPage-BP58Wx2G.js",
     "revision": null
   }, {
-    "url": "assets/DashboardPage-B3HnaUFh.js",
+    "url": "assets/DashboardPage-Nnf_d40_.js",
     "revision": null
   }, {
-    "url": "assets/CrmPage-CJTeCh4l.js",
+    "url": "assets/CrmPage-C3emIUMo.js",
     "revision": null
   }, {
-    "url": "assets/ConfirmModal-1bLpR8Oo.js",
+    "url": "assets/ConfirmModal-By15BjSs.js",
     "revision": null
   }, {
-    "url": "assets/AnunciosPage-MhHy_bMu.js",
+    "url": "assets/AnunciosPage-B13bhoVl.js",
     "revision": null
   }, {
     "url": "apple-touch-icon.png",
     "revision": "8e53f06bda677c17333e57f818e63fc8"
+  }, {
+    "url": "atendente-virtual-3facil.png",
+    "revision": "8a538c7be25c987b12faea26cd9786f7"
   }, {
     "url": "brand-icon.png",
     "revision": "0164adc13cc92ba0c2c048be01b52676"
