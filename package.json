@@ -1,7 +1,7 @@
 {
   "name": "3facil-lojista",
   "private": true,
-  "version": "1.6.5",
+  "version": "1.6.6",
   "type": "module",
   "scripts": {
     "dev": "tsx server.ts",
