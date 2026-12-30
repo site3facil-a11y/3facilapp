@@ -30,6 +30,27 @@ jobs:
           npm run build
           npx cap sync android
 
+      - name: Colocar a configuração do Firebase (segredo)
+        env:
+          GS: ${{ secrets.GOOGLE_SERVICES_JSON_BASE64 }}
+        run: |
+          set -euo pipefail
+          if [ -z "${GS:-}" ]; then
+            echo "Falta o segredo GOOGLE_SERVICES_JSON_BASE64; compilação interrompida para não gerar APK sem Firebase." >&2
+            exit 1
+          fi
+          echo "$GS" | base64 -d > android/app/google-services.json
+          test -s android/app/google-services.json
+          python3 - <<'PY'
+          import json
+          with open('android/app/google-services.json') as f:
+              data = json.load(f)
+          assert data['project_info']['project_id'] == 'facil-666ab', 'Projeto Firebase errado'
+          packages = [c['client_info']['android_client_info']['package_name'] for c in data.get('client', [])]
+          assert 'com.tresfacil.lojista' in packages, 'Pacote Android errado no google-services.json'
+          print('Configuração do Firebase conferida: projeto e pacote corretos.')
+          PY
+
       - name: Compilar APK release (sem assinatura)
         working-directory: android
         run: |
@@ -63,6 +84,15 @@ jobs:
           "$BUILD_TOOLS/apksigner" verify --verbose --print-certs 3facil-lojista.apk
           rm -f "$RUNNER_TEMP/3facil-oficial.keystore" "$RUNNER_TEMP/aligned.apk"
           ls -lh 3facil-lojista.apk
+
+      - name: Conferir Firebase e versão dentro do APK
+        run: |
+          set -euo pipefail
+          BUILD_TOOLS=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -n 1)
+          "$BUILD_TOOLS/aapt2" dump badging 3facil-lojista.apk | grep -E "^package: name='com.tresfacil.lojista' versionCode='16' versionName='1.6.8'"
+          "$BUILD_TOOLS/aapt2" dump resources 3facil-lojista.apk | grep -q 'string/google_app_id'
+          "$BUILD_TOOLS/aapt2" dump resources 3facil-lojista.apk | grep -q 'string/project_id'
+          echo "Firebase presente dentro do APK assinado (google_app_id e project_id)."
 
       - name: Publicar artefato
         uses: actions/upload-artifact@v4
