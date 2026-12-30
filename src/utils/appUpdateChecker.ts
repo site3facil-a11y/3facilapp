@@ -6,7 +6,7 @@ export const LATEST_RELEASE_API_URL =
 export const LATEST_APK_DOWNLOAD_URL =
   'https://github.com/site3facil-a11y/3facil-download/releases/latest/download/3facil-lojista.apk';
 export const DOWNLOAD_PAGE_URL = 'https://site3facil-a11y.github.io/3facil-download/';
-export const FALLBACK_APP_VERSION = '1.6.7';
+export const FALLBACK_APP_VERSION = '1.6.8';
 
 const REQUEST_TIMEOUT_MS = 7000;
 
