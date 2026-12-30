@@ -1,4 +1,4 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["assets/DashboardPage-B26PPCrJ.js","assets/arrow-right-BV29kbtP.js","assets/share-2-BHaIbkKn.js","assets/chevron-right-C7ZfJv36.js","assets/refresh-cw-DWRSvqz1.js","assets/MensagensPage-DKob549C.js","assets/phone-BkezcfwY.js","assets/PaginationBar-pIyInCDm.js","assets/CrmPage-C2l6QO-s.js","assets/ConfirmModal-DDLjKM4l.js","assets/AnunciosPage-DVA8e0UR.js","assets/imageCompressor-BuRbvhMw.js","assets/LojaPage-BorTrfrL.js"])))=>i.map(i=>d[i]);
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["assets/DashboardPage-Cc95rHia.js","assets/arrow-right-D1IkO9i9.js","assets/share-2-C5ZB4SDv.js","assets/chevron-right-aMTx7hfj.js","assets/refresh-cw-WpMKCCbO.js","assets/MensagensPage-ekmRU5pY.js","assets/phone-BE0FA_zB.js","assets/PaginationBar-CkqtJk4e.js","assets/CrmPage-D7PHlXe8.js","assets/ConfirmModal-RDS762_S.js","assets/AnunciosPage-CBctT1mP.js","assets/imageCompressor-UT4AGYzx.js","assets/LojaPage-nInLfjPf.js"])))=>i.map(i=>d[i]);
 // \0rolldown/runtime.js
 var __create = Object.create;
 var __defProp = Object.defineProperty;
@@ -12076,7 +12076,7 @@ var CapacitorHttpPluginWeb = class extends WebPlugin {
 };
 var CapacitorHttp = registerPlugin("CapacitorHttp", { web: () => new CapacitorHttpPluginWeb() });
 // node_modules/@capacitor/app/dist/esm/index.js
-var App$1 = registerPlugin("App", { web: () => __vitePreload(() => import("./web-BWPlEYoV.js").then((m) => new m.AppWeb()), []) });
+var App$1 = registerPlugin("App", { web: () => __vitePreload(() => import("./web-BFddxGgW.js").then((m) => new m.AppWeb()), []) });
 // node_modules/lucide-react/dist/esm/shared/src/utils.js
 /**
 * @license lucide-react v0.546.0 - ISC
@@ -14563,7 +14563,7 @@ function AppShell({ activeTab, onSelectTab, children }) {
 	});
 }
 // node_modules/@capacitor/browser/dist/esm/index.js
-var Browser = registerPlugin("Browser", { web: () => __vitePreload(() => import("./web-CzKWvSd-.js").then((m) => new m.BrowserWeb()), []) });
+var Browser = registerPlugin("Browser", { web: () => __vitePreload(() => import("./web-CRdmEwwH.js").then((m) => new m.BrowserWeb()), []) });
 // src/utils/androidBackStack.ts
 var stack = [];
 function pushBackHandler(handler) {
@@ -14591,7 +14591,7 @@ function useBackHandler(active, onBack) {
 var LATEST_RELEASE_API_URL = "https://api.github.com/repos/site3facil-a11y/3facil-download/releases/latest";
 var LATEST_APK_DOWNLOAD_URL = "https://github.com/site3facil-a11y/3facil-download/releases/latest/download/3facil-lojista.apk";
 var DOWNLOAD_PAGE_URL = "https://site3facil-a11y.github.io/3facil-download/";
-var FALLBACK_APP_VERSION = "1.6.5";
+var FALLBACK_APP_VERSION = "1.6.6";
 var REQUEST_TIMEOUT_MS = 7e3;
 function normalizeVersion(raw) {
 	return raw.trim().replace(/^v/i, "");
@@ -15466,11 +15466,11 @@ function LoginPage() {
 	});
 }
 // src/App.tsx
-var DashboardPage = (0, import_react.lazy)(() => __vitePreload(() => import("./DashboardPage-B26PPCrJ.js").then((m) => ({ default: m.DashboardPage })), __vite__mapDeps([0,1,2,3,4])));
-var MensagensPage = (0, import_react.lazy)(() => __vitePreload(() => import("./MensagensPage-DKob549C.js").then((m) => ({ default: m.MensagensPage })), __vite__mapDeps([5,6,7,3])));
-var CrmPage = (0, import_react.lazy)(() => __vitePreload(() => import("./CrmPage-C2l6QO-s.js").then((m) => ({ default: m.CrmPage })), __vite__mapDeps([8,7,3,6,9])));
-var AnunciosPage = (0, import_react.lazy)(() => __vitePreload(() => import("./AnunciosPage-DVA8e0UR.js").then((m) => ({ default: m.AnunciosPage })), __vite__mapDeps([10,7,3,2,9,1,11])));
-var LojaPage = (0, import_react.lazy)(() => __vitePreload(() => import("./LojaPage-BorTrfrL.js").then((m) => ({ default: m.LojaPage })), __vite__mapDeps([12,2,4,11])));
+var DashboardPage = (0, import_react.lazy)(() => __vitePreload(() => import("./DashboardPage-Cc95rHia.js").then((m) => ({ default: m.DashboardPage })), __vite__mapDeps([0,1,2,3,4])));
+var MensagensPage = (0, import_react.lazy)(() => __vitePreload(() => import("./MensagensPage-ekmRU5pY.js").then((m) => ({ default: m.MensagensPage })), __vite__mapDeps([5,6,7,3])));
+var CrmPage = (0, import_react.lazy)(() => __vitePreload(() => import("./CrmPage-D7PHlXe8.js").then((m) => ({ default: m.CrmPage })), __vite__mapDeps([8,7,3,6,9])));
+var AnunciosPage = (0, import_react.lazy)(() => __vitePreload(() => import("./AnunciosPage-CBctT1mP.js").then((m) => ({ default: m.AnunciosPage })), __vite__mapDeps([10,7,3,2,9,1,11])));
+var LojaPage = (0, import_react.lazy)(() => __vitePreload(() => import("./LojaPage-nInLfjPf.js").then((m) => ({ default: m.LojaPage })), __vite__mapDeps([12,2,4,11])));
 function PageLoader() {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 		className: "py-16 flex flex-col items-center justify-center gap-2 text-slate-500 dark:text-slate-400",

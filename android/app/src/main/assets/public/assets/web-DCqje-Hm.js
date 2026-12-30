@@ -1,5 +1,5 @@
-import { Ct as buildRequestInit, St as WebPlugin } from "./index-J6sQP_Pz.js";
-import { t as Encoding } from "./AnunciosPage-DVA8e0UR.js";
+import { Ct as buildRequestInit, St as WebPlugin } from "./index-DE7Qda7c.js";
+import { t as Encoding } from "./AnunciosPage-CBctT1mP.js";
 // node_modules/@capacitor/filesystem/dist/esm/web.js
 function resolve(path) {
 	const posix = path.split("/").filter((item) => item !== ".");

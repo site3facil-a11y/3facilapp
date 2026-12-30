@@ -158,62 +158,62 @@ export function PushNotificationsManager({ onOpenProposals }: PushNotificationsM
     const handles: PluginListenerHandle[] = [];
 
     const setup = async () => {
-      await ensureLeadsNotificationChannel();
-      if (!active) return;
-
-      const regHandle = await PushNotifications.addListener('registration', (t: Token) => {
-        if (!active || !t?.value) return;
-        void syncTokenWithServer(t.value);
-      });
-      handles.push(regHandle);
-
-      const errHandle = await PushNotifications.addListener('registrationError', () => {
-        // Silent failure (e.g. missing google-services.json during local builds).
-      });
-      handles.push(errHandle);
-
-      const receivedHandle = await PushNotifications.addListener(
-        'pushNotificationReceived',
-        (notification: PushNotificationSchema) => {
-          if (!active || !readNotificationsEnabledPref()) return;
-          const title = notification.title?.trim() || 'Nova proposta recebida';
-          const body = notification.body?.trim() || 'Toque para abrir a tela de propostas.';
-          const leadId = extractLeadId(notification.data);
-
-          if (bannerTimerRef.current !== null) {
-            window.clearTimeout(bannerTimerRef.current);
-          }
-
-          setBanner({
-            id: `${Date.now()}`,
-            title,
-            body,
-            leadId,
-          });
-
-          bannerTimerRef.current = window.setTimeout(() => {
-            setBanner(null);
-            bannerTimerRef.current = null;
-          }, BANNER_AUTO_HIDE_MS);
-        }
-      );
-      handles.push(receivedHandle);
-
-      const actionHandle = await PushNotifications.addListener(
-        'pushNotificationActionPerformed',
-        (action: ActionPerformed) => {
-          if (!active) return;
-          const leadId = extractLeadId(action.notification?.data);
-          if (userIdRef.current && authTokenRef.current) {
-            onOpenProposalsRef.current(leadId);
-          } else {
-            pendingActionLeadIdRef.current = leadId;
-          }
-        }
-      );
-      handles.push(actionHandle);
-
       try {
+        await ensureLeadsNotificationChannel();
+        if (!active) return;
+
+        const regHandle = await PushNotifications.addListener('registration', (t: Token) => {
+          if (!active || !t?.value) return;
+          void syncTokenWithServer(t.value);
+        });
+        handles.push(regHandle);
+
+        const errHandle = await PushNotifications.addListener('registrationError', () => {
+          // Silent failure (e.g. missing google-services.json during local builds).
+        });
+        handles.push(errHandle);
+
+        const receivedHandle = await PushNotifications.addListener(
+          'pushNotificationReceived',
+          (notification: PushNotificationSchema) => {
+            if (!active || !readNotificationsEnabledPref()) return;
+            const title = notification.title?.trim() || 'Nova proposta recebida';
+            const body = notification.body?.trim() || 'Toque para abrir a tela de propostas.';
+            const leadId = extractLeadId(notification.data);
+
+            if (bannerTimerRef.current !== null) {
+              window.clearTimeout(bannerTimerRef.current);
+            }
+
+            setBanner({
+              id: `${Date.now()}`,
+              title,
+              body,
+              leadId,
+            });
+
+            bannerTimerRef.current = window.setTimeout(() => {
+              setBanner(null);
+              bannerTimerRef.current = null;
+            }, BANNER_AUTO_HIDE_MS);
+          }
+        );
+        handles.push(receivedHandle);
+
+        const actionHandle = await PushNotifications.addListener(
+          'pushNotificationActionPerformed',
+          (action: ActionPerformed) => {
+            if (!active) return;
+            const leadId = extractLeadId(action.notification?.data);
+            if (userIdRef.current && authTokenRef.current) {
+              onOpenProposalsRef.current(leadId);
+            } else {
+              pendingActionLeadIdRef.current = leadId;
+            }
+          }
+        );
+        handles.push(actionHandle);
+
         const perm = await PushNotifications.checkPermissions();
         if (!active) return;
 
@@ -226,7 +226,7 @@ export function PushNotificationsManager({ onOpenProposals }: PushNotificationsM
           setShowPermissionPrompt(true);
         }
       } catch {
-        // Silent failure; app proceeds normally.
+        // Silent failure; app proceeds normally without crashing.
       }
     };
 
